@@ -165,17 +165,25 @@ const localizedUi = {
   },
 } as const;
 
-export const ui = { en: baseUi.en, "zh-CN": localizedUi["zh-CN"], "zh-HK": localizedUi["zh-HK"] } as const;
-const localizeWork = (locale: "zh-CN" | "zh-HK") => naturalWorkContent[locale].map(item => {
+const refinedEnglishUi = {
+  ...baseUi.en,
+  hero: { ...baseUi.en.hero, lede: "I build practical AI and data systems across financial risk, healthcare and applied research.", profile: "Hong Kong · English / Cantonese / Mandarin" },
+  work: { ...baseUi.en.work, title: "Where technical work meets real-world problems.", intro: "A closer look at my work across financial risk, automation, AI research, scientific data and clinical settings." },
+  projects: { ...baseUi.en.projects, filters: { all: "ALL", machineLearning: "MACHINE LEARNING", computerVision: "COMPUTER VISION", llmApplications: "LLM APPLICATIONS", aiSystems: "AI SYSTEMS" } },
+  contact: { ...baseUi.en.contact, phone: "", jobsdb: "" },
+};
+export const ui = { en: refinedEnglishUi, "zh-CN": localizedUi["zh-CN"], "zh-HK": localizedUi["zh-HK"] } as const;
+const workTags = ["FINANCIAL RISK", "BIOMEDICAL DATA", "ML RESEARCH", "DATASET QUALITY", "BIOMECHANICS", "CLINICAL RESEARCH"] as const;
+const localizeWork = (locale: "zh-CN" | "zh-HK") => naturalWorkContent[locale].map((item, index) => {
   const override = (workCopyOverrides[locale] as unknown as Record<string, { bullets?: readonly string[] }>)[item.period];
-  return { ...item, bullets: [...(override?.bullets ?? item.bullets)] };
+  return { ...item, tag: workTags[index], bullets: [...(override?.bullets ?? item.bullets)] };
 });
 
 const mergeProjectCopy = (locale: Locale, base: Record<string, ProjectNarrative>) => Object.fromEntries(
   Object.entries(base).map(([slug, project]) => [slug, { ...project, ...(projectNarratives[locale][slug] ?? {}), ...(projectCaseStudies[locale][slug] ?? {}) }]),
 ) as Record<string, ProjectNarrative>;
 
-export const workContent = { en: baseWorkContent.en, "zh-CN": localizeWork("zh-CN"), "zh-HK": localizeWork("zh-HK") } as const;
+export const workContent = { en: baseWorkContent.en.map((item, index) => ({ ...item, tag: workTags[index] })), "zh-CN": localizeWork("zh-CN"), "zh-HK": localizeWork("zh-HK") } as const;
 export const projectContent: Record<Locale, Record<string, ProjectNarrative>> = {
   en: mergeProjectCopy("en", baseProjectContent.en),
   "zh-CN": mergeProjectCopy("zh-CN", naturalProjectContent["zh-CN"] as never),

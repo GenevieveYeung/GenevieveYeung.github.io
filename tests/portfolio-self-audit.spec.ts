@@ -206,13 +206,20 @@ test("portfolio full-site self-audit", async ({ browser }) => {
         await projects.scrollIntoViewIfNeeded();
         const projectRows = projects.getByTestId("project-row");
         await expect(projectRows).toHaveCount(7);
+        await expect(projects.getByRole("tab")).toHaveCount(5);
+        for (const filterName of ["MACHINE LEARNING", "COMPUTER VISION", "LLM APPLICATIONS", "AI SYSTEMS"]) {
+          await projects.getByRole("tab", { name: filterName }).click();
+          await expect(projects.getByTestId("project-row"), `${filterName} filter is empty`).not.toHaveCount(0);
+        }
+        await projects.getByRole("tab", { name: "ALL" }).click();
+        await expect(projects.getByTestId("project-row")).toHaveCount(7);
         await projects.getByRole("tab", { name: "MACHINE LEARNING" }).click();
-        await expect(projects.getByTestId("project-row")).toHaveCount(5);
+        await expect(projects.getByTestId("project-row")).toHaveCount(1);
         const projectTitleAccents = await projects.getByTestId("project-row").evaluateAll(rows => rows.map(row => {
           const summary = row.querySelector(".experience-index-summary");
           return summary ? getComputedStyle(summary, "::before").display : "missing";
         }));
-        expect(projectTitleAccents, "project title accent rules should be removed").toEqual(["none", "none", "none", "none", "none"]);
+        expect(projectTitleAccents, "project title accent rules should be removed").toEqual(["none"]);
         const projectFirst = projects.getByTestId("project-row").first();
         await projectFirst.getByRole("button").click();
         await expect(projectFirst).toHaveClass(/is-open/);
@@ -309,9 +316,9 @@ test("portfolio full-site self-audit", async ({ browser }) => {
         const contact = page.getByTestId("contact-section");
         await contact.scrollIntoViewIfNeeded();
         await expect(page.getByTestId("contact-email")).toBeVisible();
-        await expect(page.getByTestId("contact-phone")).toBeVisible();
         await expect(page.getByTestId("contact-linkedin")).toHaveAttribute("href", /^https:\/\//);
-        await expect(page.getByTestId("contact-jobsdb")).toHaveAttribute("href", /^https:\/\//);
+        await expect(page.getByTestId("contact-phone")).toHaveCount(0);
+        await expect(page.getByTestId("contact-jobsdb")).toHaveCount(0);
         const cat = page.getByTestId("interactive-cat");
         await expect(cat).toBeVisible();
         await expect(page.getByText("玄玄")).toHaveCount(0);

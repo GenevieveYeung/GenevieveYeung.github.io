@@ -1,6 +1,11 @@
+export const contactDetails = {
+  email: "genevieveyeung@gmail.com",
+  phone: "+852 6080 4041",
+} as const;
+
 export const links = {
-  email: "mailto:genevieveyeung@gmail.com",
-  phone: "tel:+85260804041",
+  email: `mailto:${contactDetails.email}`,
+  phone: `tel:${contactDetails.phone.replace(/\s+/g, "")}`,
   linkedin: "https://www.linkedin.com/in/siu-kwun-yeung-114b4b2b7",
   jobsdb: "https://hk.jobsdb.com/profiles/siukwun-yeung-bstvmqtfcs",
   xiaohongshu: "https://www.xiaohongshu.com/user/profile/5c28979b000000000501f290?xsec_token=YBJHKc3JttUBchJqVZsD8jlf8UoWTUV-lOVtUkcim0Q9E=&xsec_source=app_share&xhsshare=WeixinSession&appuid=5c28979b000000000501f290&apptime=1786347824&share_id=83aeb314271c4afda9808224638087ec",
@@ -143,7 +148,7 @@ export const hkmcWorkstreams = [
 
 export const researchDataExperience = [
   { period: "Jun 2025 — Aug 2025", role: "Biomedical Data Analysis Intern", org: "Hong Kong Society for the Blind", tag: "fNIRS · scientific software", bullets: ["Developed a Python desktop GUI to automate single-file and batch fNIRS data processing, including configurable preprocessing and HbO/HbR/HbT extraction.", "Performed signal processing and statistical analysis on fNIRS data using band-pass filtering, t-tests and Pearson correlation, with brain-connectivity visualisation."] },
-  { period: "Sep 2024 — Aug 2025", role: "AI Biomechanics Research Assistant", org: "The Hong Kong Polytechnic University", tag: "smartphone gait AI · imaging", bullets: ["Developed a computer-vision and time-series deep-learning pipeline using BlazePose and six deep learning architectures to estimate biomechanical outputs from 23 participants and 146 smartphone videos; CNN–LSTM model achieved R² = 0.86 ± 0.08 and supported a first-author WCSST 2025 paper.", "Developed and evaluated CNN-based image classification models to distinguish knee osteoarthritis from non-osteoarthritis in X-ray images, including image cleaning and preprocessing."] },
+  { period: "Sep 2024 — Aug 2025", role: "AI Biomechanics Student Assistant", org: "The Hong Kong Polytechnic University", tag: "smartphone gait AI · imaging", bullets: ["Developed a computer-vision and time-series deep-learning pipeline using BlazePose and six deep learning architectures to estimate biomechanical outputs from 23 participants and 146 smartphone videos; CNN–LSTM model achieved R² = 0.86 ± 0.08 and supported a first-author WCSST 2025 paper.", "Developed and evaluated CNN-based image classification models to distinguish knee osteoarthritis from non-osteoarthritis in X-ray images, including image cleaning and preprocessing."] },
   { period: "May 2024 — Jul 2024", role: "Biomechanics Data Science / R&D Intern", org: "CLAIRE Clinical AI Research Limited", tag: "scientific computing", bullets: ["Processed and analysed EMG data for biomechanical assessment, including signal preparation and interpretation of muscle-activity patterns.", "Used OpenSim with C3D and force-plate data to investigate biomechanical model/data inconsistencies and derive interpretable joint-loading and gait-analysis outputs.", "Developed Python- and MATLAB-based workflows for biomechanical data processing and quantitative analysis across experimental datasets."] },
 ];
 
@@ -154,7 +159,7 @@ export const otherExperience = [
 
 export const education = [
   { period: "Sep 2026 — Expected 2027", institution: "HKUST", degree: "MSc Artificial Intelligence", note: "Current / upcoming postgraduate education" },
-  { period: "Aug 2022 — Jun 2026", institution: "The Hong Kong Polytechnic University", degree: "BSc Biomedical Engineering", note: "Secondary Major: Artificial Intelligence & Data Analytics · GPA 3.67 / 4.30" },
+  { period: "Aug 2022 — Jul 2026", institution: "The Hong Kong Polytechnic University", degree: "BSc Biomedical Engineering", note: "Secondary Major: Artificial Intelligence & Data Analytics · GPA 3.67 / 4.30" },
 ];
 
 export const recognition = [

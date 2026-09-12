@@ -4,7 +4,7 @@ import Link from "next/link";
 import { BriefcaseBusiness, Linkedin, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import CopyContactButton from "@/components/CopyContactButton";
-import { links } from "@/data/portfolio";
+import { contactDetails, links } from "@/data/portfolio";
 import { localeLabels, localeNames, type Locale } from "@/data/i18n";
 import { useLanguage } from "@/components/LanguageProvider";
 
@@ -45,8 +45,8 @@ export default function ResponsiveNav() {
           {navItems.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
         </div>
         <div className="nav-contact">
-          <CopyContactButton icon="phone" value="+852 6080 4041" copiedLabel={copy.nav.phoneCopied} ariaLabel={copy.nav.phone} />
-          <CopyContactButton icon="mail" value="genevieveyeung@gmail.com" copiedLabel={copy.nav.emailCopied} ariaLabel={copy.nav.email} />
+          <CopyContactButton icon="phone" value={contactDetails.phone} copiedLabel={copy.nav.phoneCopied} ariaLabel={copy.nav.phone} />
+          <CopyContactButton icon="mail" value={contactDetails.email} copiedLabel={copy.nav.emailCopied} ariaLabel={copy.nav.email} />
           <span className="nav-professional-links">
             <ExternalNavLink href={links.linkedin} label={copy.nav.linkedin}><Linkedin size={16} /></ExternalNavLink>
             <ExternalNavLink href={links.jobsdb} label={copy.nav.jobsdb}><BriefcaseBusiness size={16} /></ExternalNavLink>
@@ -69,8 +69,8 @@ export default function ResponsiveNav() {
             {navItems.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
           </div>
           <div className="compact-navigation-contact">
-            <CopyContactButton icon="phone" value="+852 6080 4041" copiedLabel={copy.nav.phoneCopied} ariaLabel={copy.nav.phone} />
-            <CopyContactButton icon="mail" value="genevieveyeung@gmail.com" copiedLabel={copy.nav.emailCopied} ariaLabel={copy.nav.email} />
+            <CopyContactButton icon="phone" value={contactDetails.phone} copiedLabel={copy.nav.phoneCopied} ariaLabel={copy.nav.phone} />
+            <CopyContactButton icon="mail" value={contactDetails.email} copiedLabel={copy.nav.emailCopied} ariaLabel={copy.nav.email} />
             <ExternalNavLink href={links.linkedin} label={copy.nav.linkedin}><Linkedin size={16} /></ExternalNavLink>
             <ExternalNavLink href={links.jobsdb} label={copy.nav.jobsdb}><BriefcaseBusiness size={16} /></ExternalNavLink>
           </div>

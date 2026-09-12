@@ -12,10 +12,16 @@ const viewports = [
   { width: 390, height: 844 },
 ];
 
+const cleanLocales = [
+  { code: "en", switchText: "EN" },
+  { code: "zh-CN", switchText: "简" },
+  { code: "zh-HK", switchText: "繁" },
+] as const;
+
 test.describe.configure({ mode: "serial" });
 
 test("all portfolio locales share one responsive interaction system", async ({ browser }) => {
-  for (const locale of locales) {
+  for (const locale of cleanLocales) {
     for (const viewport of viewports) {
       const context = await browser.newContext({ viewport });
       await context.addInitScript((value) => localStorage.setItem("portfolio-locale", value), locale.code);
@@ -28,9 +34,17 @@ test("all portfolio locales share one responsive interaction system", async ({ b
       await expect(page.getByTestId("site-nav")).toBeVisible();
       await expect(page.locator("html")).toHaveAttribute("lang", locale.code);
       await expect(page.locator("body")).not.toContainText("undefined");
+      if (locale.code === "zh-CN") {
+        await expect(page.getByTestId("hero")).toContainText("金融风险");
+        await expect(page.getByTestId("work-section")).toContainText("让技术真正解决现实问题");
+      }
+      if (locale.code === "zh-HK") {
+        await expect(page.getByTestId("hero")).toContainText("金融風險");
+        await expect(page.getByTestId("work-section")).toContainText("讓技術真正解決現實問題");
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width + 3);
 
-      const sections = ["work-section", "projects-section", "education-section", "beyond-work-section", "contact-section"];
+      const sections = ["work-section", "projects-section", "education-section", "reading-section", "beyond-work-section", "contact-section"];
       for (const section of sections) await expect(page.getByTestId(section)).toHaveCount(1);
 
       if (viewport.width <= 1100) {

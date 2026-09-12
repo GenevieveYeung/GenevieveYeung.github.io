@@ -3,6 +3,8 @@
 import { Check, Mail, Phone } from "lucide-react";
 import { useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { contactDetails } from "@/data/portfolio";
+import { copyToClipboard } from "@/lib/copyToClipboard";
 
 type ContactCtaButtonProps = {
   kind: "phone" | "email";
@@ -11,28 +13,15 @@ type ContactCtaButtonProps = {
   dataTestId?: string;
 };
 
-const contactDetails = {
-  phone: {
-    value: "+852 6080 4041",
-    copiedLabel: "Phone copied",
-    ariaLabel: "Copy Hong Kong phone number",
-  },
-  email: {
-    value: "genevieveyeung@gmail.com",
-    copiedLabel: "Email copied",
-    ariaLabel: "Copy email address",
-  },
-} as const;
-
 export default function ContactCtaButton({ kind, label, compact = false, dataTestId }: ContactCtaButtonProps) {
   const [copied, setCopied] = useState(false);
   const { copy } = useLanguage();
-  const detail = { ...contactDetails[kind], copiedLabel: kind === "phone" ? copy.nav.phoneCopied : copy.nav.emailCopied, ariaLabel: kind === "phone" ? copy.nav.phone : copy.nav.email };
+  const detail = { value: contactDetails[kind], copiedLabel: kind === "phone" ? copy.nav.phoneCopied : copy.nav.emailCopied, ariaLabel: kind === "phone" ? copy.nav.phone : copy.nav.email };
   const Icon = kind === "phone" ? Phone : Mail;
 
   async function copyContact() {
     try {
-      await navigator.clipboard.writeText(detail.value);
+      await copyToClipboard(detail.value);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {

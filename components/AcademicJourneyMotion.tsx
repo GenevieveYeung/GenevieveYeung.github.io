@@ -50,6 +50,7 @@ export default function AcademicJourneyMotion({ id, ...props }: AcademicJourneyM
   const { copy, locale } = useLanguage();
   const academicMajorLabel = locale === "zh-CN" ? "第二专业" : locale === "zh-HK" ? "第二專業" : copy.academic.majorLabel;
   const wcsstPaperLabel = locale === "zh-CN" ? "阅读 WCSST 2025 论文" : locale === "zh-HK" ? "閱讀 WCSST 2025 論文" : "Read the WCSST 2025 paper";
+  const credentialTitle = locale === "zh-CN" ? "理工大学学位证书" : locale === "zh-HK" ? "理工大學學位證書" : "POLYU DEGREE CREDENTIAL";
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -201,7 +202,7 @@ export default function AcademicJourneyMotion({ id, ...props }: AcademicJourneyM
           <div className="academic-journey-foreground academic-journey-foreground--foundation">
             <div className="academic-journey-school-meta">
               <Image src="/brand/polyu-logo-transparent.png" alt="The Hong Kong Polytechnic University logo" width={132} height={40} />
-              <div><strong>POLYU</strong><span>Aug 2022 – Jun 2026</span></div>
+              <div><strong>POLYU</strong><span>{copy.academic.periodPolyu}</span></div>
             </div>
               <div className="academic-journey-discipline">{copy.academic.polyuDegree}</div>
               <div className="academic-journey-secondary"><span>{academicMajorLabel}</span><strong>{copy.academic.major}</strong></div>
@@ -209,7 +210,7 @@ export default function AcademicJourneyMotion({ id, ...props }: AcademicJourneyM
               <div className="academic-journey-achievement"><GraduationCap size={16} aria-hidden="true" /><strong>{copy.academic.honours}</strong><span>·</span><span>{copy.academic.gpa}</span></div>
             <CredentialViewer
               icon="degree"
-              title="POLYU DEGREE CREDENTIAL"
+              title={credentialTitle}
               subtitle={`${copy.academic.polyuDegree} · ${copy.academic.major} · ${copy.academic.honours}`}
               image="/credentials/polyu-degree-certificate.png"
               alt="PolyU degree certificate for Yeung Siu Kwun"
@@ -264,12 +265,12 @@ export default function AcademicJourneyMotion({ id, ...props }: AcademicJourneyM
         </div>
 
         <div className="academic-journey-final-highlights">
-          <div className="academic-journey-final-heading"><span>UNDERGRADUATE HIGHLIGHTS</span><small>POLYU · 2022–2026</small><i /></div>
+          <div className="academic-journey-final-heading"><span>{copy.academic.undergraduate}</span><small>POLYU · 2022–2026</small><i /></div>
           <div className="academic-journey-final-grid">
-            <div className="academic-journey-final-item"><Award size={16} aria-hidden="true" /><div><span>ACADEMIC RECOGNITION</span><strong>Dean’s List</strong><small>2023–24 · 2024–25</small></div></div>
-            <div className="academic-journey-final-item"><FileText size={16} aria-hidden="true" /><div><span>FIRST-AUTHOR RESEARCH</span><strong>WCSST 2025</strong><a className="academic-paper-link" href="/research/wcsst-2025-vgrf-koa.pdf" target="_blank" rel="noreferrer">{wcsstPaperLabel} ↗</a></div></div>
-            <div className="academic-journey-final-item"><Brain size={16} aria-hidden="true" /><div><span>BRAIN SCIENCE RESEARCH</span><strong>Third Prize · English Group</strong></div></div>
-            <div className="academic-journey-final-item"><Trophy size={16} aria-hidden="true" /><div><span>PARKINCARE</span><strong>Best Engineered Product Award</strong></div></div>
+            <div className="academic-journey-final-item"><Award size={16} aria-hidden="true" /><div><span>{copy.academic.recognition}</span><strong>{copy.academic.deans}</strong><small>{copy.academic.deansPeriod}</small></div></div>
+            <div className="academic-journey-final-item"><FileText size={16} aria-hidden="true" /><div><span>{copy.academic.research}</span><strong>WCSST 2025</strong><a className="academic-paper-link" href="/research/wcsst-2025-vgrf-koa.pdf" target="_blank" rel="noreferrer">{wcsstPaperLabel} ↗</a></div></div>
+            <div className="academic-journey-final-item"><Brain size={16} aria-hidden="true" /><div><span>{copy.academic.brain}</span><strong>{copy.academic.prize}</strong></div></div>
+            <div className="academic-journey-final-item"><Trophy size={16} aria-hidden="true" /><div><span>{copy.academic.parkin}</span><strong>{copy.academic.award}</strong></div></div>
           </div>
         </div>
         </div>
@@ -297,7 +298,7 @@ export default function AcademicJourneyMotion({ id, ...props }: AcademicJourneyM
                 <div className="academic-vertical-honours"><GraduationCap size={15} aria-hidden="true" /><strong>{copy.academic.honours}</strong><span>·</span><span>{copy.academic.gpa}</span></div>
                 <CredentialViewer
                   icon="degree"
-                  title="POLYU DEGREE CREDENTIAL"
+                  title={credentialTitle}
                   subtitle={`${copy.academic.polyuDegree} · ${copy.academic.major} · ${copy.academic.honours}`}
                   image="/credentials/polyu-degree-certificate.png"
                   alt="PolyU degree certificate for Yeung Siu Kwun"

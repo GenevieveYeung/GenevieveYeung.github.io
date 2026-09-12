@@ -118,8 +118,31 @@ test("portfolio full-site self-audit", async ({ browser }) => {
       }));
       expect(viewportAudit.scrollWidth, `horizontal overflow at ${viewport.name}px`).toBeLessThanOrEqual(viewport.width + 3);
 
-      const sectionIds = ["work-section", "projects-section", "education-section", "beyond-work-section", "contact-section"];
+      const sectionIds = ["work-section", "projects-section", "education-section", "reading-section", "beyond-work-section", "contact-section"];
       for (const sectionId of sectionIds) await expect(page.getByTestId(sectionId)).toHaveCount(1);
+
+      const readingTitles = await page.locator("[data-testid=\"reading-section\"] .reading-card-face__title").evaluateAll((elements) => elements.map((element) => {
+        const style = getComputedStyle(element);
+        return {
+          text: element.textContent?.trim() ?? "",
+          width: element.clientWidth,
+          height: element.clientHeight,
+          scrollHeight: element.scrollHeight,
+          whiteSpace: style.whiteSpace,
+          visible: element.getClientRects().length > 0,
+        };
+      }));
+      expect(await page.locator("[data-testid=\"reading-section\"] .reading-card-face").evaluateAll((cards) => cards.map((card) => card.getAttribute("aria-label")))).toEqual(["Principles of Economics", "Principles of Economics", "SQL in 10 Minutes"]);
+      await page.locator("[data-testid=\"reading-section\"] .reading-card-face").first().click();
+      const activeReadingTitle = page.locator("[data-testid=\"reading-section\"] .reading-card-shell.is-active .reading-card-face__title");
+      await expect(activeReadingTitle).toBeVisible();
+      const activeTitleAudit = await activeReadingTitle.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return { width: element.clientWidth, height: element.clientHeight, scrollHeight: element.scrollHeight, whiteSpace: style.whiteSpace };
+      });
+      expect(activeTitleAudit.width, `active reading title has no usable width at ${viewport.name}px`).toBeGreaterThan(0);
+      expect(activeTitleAudit.scrollHeight, `active reading title is clipped at ${viewport.name}px`).toBeLessThanOrEqual(activeTitleAudit.height + 1);
+      expect(activeTitleAudit.whiteSpace, `active reading title is forced onto one line at ${viewport.name}px`).toBe("normal");
 
       await page.evaluate(() => {
         const root = document.documentElement;
@@ -316,9 +339,9 @@ test("portfolio full-site self-audit", async ({ browser }) => {
         const contact = page.getByTestId("contact-section");
         await contact.scrollIntoViewIfNeeded();
         await expect(page.getByTestId("contact-email")).toBeVisible();
+        await expect(page.getByTestId("contact-phone")).toBeVisible();
         await expect(page.getByTestId("contact-linkedin")).toHaveAttribute("href", /^https:\/\//);
-        await expect(page.getByTestId("contact-phone")).toHaveCount(0);
-        await expect(page.getByTestId("contact-jobsdb")).toHaveCount(0);
+        await expect(page.getByTestId("contact-jobsdb")).toHaveAttribute("href", /^https:\/\//);
         const cat = page.getByTestId("interactive-cat");
         await expect(cat).toBeVisible();
         await expect(page.getByText("玄玄")).toHaveCount(0);

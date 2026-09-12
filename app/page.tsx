@@ -1,10 +1,11 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
-import { GraduationCap, Linkedin } from "lucide-react";
+import { BriefcaseBusiness, GraduationCap, Linkedin } from "lucide-react";
 import AcademicJourneyMotion from "@/components/AcademicJourneyMotion";
 import CopyEmailButton from "@/components/CopyEmailButton";
+import CopyPhoneButton from "@/components/CopyPhoneButton";
 import CredentialViewer from "@/components/CredentialViewer";
 import HeroMountainReveal from "@/components/HeroMountainReveal";
 import HeroSkillField from "@/components/HeroSkillField";
@@ -14,6 +15,7 @@ import PhotographyJournal from "@/components/PhotographyJournal";
 import ProjectExperienceAccordion from "@/components/ProjectExperienceAccordion";
 import ResponsiveNav from "@/components/ResponsiveNav";
 import SectionDeck, { SectionDeckObserver, SectionDeckShell } from "@/components/SectionDeck";
+import SelectedReading from "@/components/SelectedReading";
 import WorkExperienceAccordion from "@/components/WorkExperienceAccordion";
 import { links, projectLibrary } from "@/data/portfolio";
 
@@ -30,9 +32,8 @@ function ExternalLinkItem({ href, label, children, testId }: { href?: string; la
   if (!href) return null;
   return <a className="external-link" href={href} target="_blank" rel="noopener noreferrer" aria-label={label} data-testid={testId}>{children}</a>;
 }
-
 export default function Home() {
-  const { copy } = useLanguage();
+  const { copy, locale } = useLanguage();
   const projectMedia = Object.fromEntries(projectLibrary.map(project => [project.slug, projectCovers[project.slug] || null]));
   return <main>
     <ResponsiveNav />
@@ -43,12 +44,12 @@ export default function Home() {
       <div className="hero-personal-copy">
         <div className="eyebrow eyebrow--friendly">{copy.hero.greeting} <span className="eyebrow-dot" /></div>
         <h1>{copy.hero.heading}</h1>
-        <div className="hero-location-line">{copy.hero.location} <em>Hong Kong.</em></div>
+        <div className="hero-location-line">{locale === "en" ? <><span>{copy.hero.location}</span> <em>Hong Kong.</em></> : <em>{locale === "zh-CN" ? "现居香港" : "現居香港"}</em>}</div>
         <p className="hero-lede">{copy.hero.lede}</p>
-        <div className="hero-actions"><a className="button button--primary" href="#work">{copy.hero.work}</a><CopyEmailButton label={copy.hero.email} /></div>
+        <div className="hero-actions"><a className="button button--primary" href="#work">{copy.hero.work}</a><CopyPhoneButton label={copy.contact.phone} dataTestId="hero-phone" /><CopyEmailButton label={copy.hero.email} dataTestId="hero-email" /></div>
         <div className="hero-facts">
           <div className="hero-fact hero-fact--profile"><span>{copy.hero.profile}</span></div>
-          <div className="hero-fact hero-fact--education"><GraduationCap size={15} aria-hidden="true" /><div className="hero-education-copy"><strong>{copy.hero.degree}</strong><span><small>{copy.hero.major}</small><b><span aria-hidden="true">→ </span>{copy.hero.masters}</b></span></div></div>
+          <div className="hero-fact hero-fact--education"><GraduationCap size={15} aria-hidden="true" /><div className="hero-education-copy"><strong>{copy.hero.degree}</strong><span><small>{copy.hero.major}</small><b><span aria-hidden="true">→</span>{copy.hero.masters}</b></span></div></div>
         </div>
       </div>
       <div className="hero-photo-wrap"><HeroSkillField /><div className="photo-frame" data-testid="hero-portrait"><Image src="/images/genevieve-hero.jpg" alt={`${copy.hero.greeting} in a Hong Kong travel setting`} fill priority sizes="(max-width: 800px) 100vw, 46vw" /></div><div className="photo-caption">{copy.hero.caption}</div></div>
@@ -62,7 +63,8 @@ export default function Home() {
         <div className="academic-highlights-compact"><div className="academic-highlights-compact-heading"><div><span className="academic-label">{copy.academic.undergraduate}</span><span className="academic-highlights-context">{copy.academic.context}</span></div><span className="academic-highlights-rule" /></div><div className="academic-highlights-grid"><div className="academic-highlight-compact"><div className="academic-highlight-compact-icon">✦</div><div><span className="academic-label">{copy.academic.recognition}</span><h4>{copy.academic.deans}</h4><p>{copy.academic.deansPeriod}</p></div></div><div className="academic-highlight-compact"><div className="academic-highlight-compact-icon">↗</div><div><span className="academic-label">{copy.academic.research}</span><h4>WCSST 2025</h4></div></div><div className="academic-highlight-compact"><div className="academic-highlight-compact-icon">⌁</div><div><span className="academic-label">{copy.academic.brain}</span><h4>{copy.academic.prize}</h4></div></div><div className="academic-highlight-compact"><div className="academic-highlight-compact-icon">★</div><div><span className="academic-label">{copy.academic.parkin}</span><h4>{copy.academic.award}</h4></div></div></div></div>
       </AcademicJourneyMotion>
     </SectionDeckShell>
+    <div className="section-deck-interlude"><SelectedReading /></div>
     <SectionDeckShell index={3} name="beyond-work"><PhotographyJournal /></SectionDeckShell>
-    <SectionDeckShell index={4} name="contact"><section className="cta-section" id="contact" data-testid="contact-section"><div className="section-wrap cta-inner"><div className="eyebrow">{copy.contact.eyebrow}</div><h2>{copy.contact.title}</h2><p>{copy.contact.intro}</p><div className="cta-actions"><CopyEmailButton label={copy.contact.email} dataTestId="contact-email" /><ExternalLinkItem href={links.linkedin} label={copy.contact.linkedin} testId="contact-linkedin"><span><Linkedin size={15} /> {copy.contact.linkedin}</span></ExternalLinkItem></div><PetEasterEgg /></div></section><footer className="footer section-wrap"><span>© 2026 Genevieve Yeung</span><span>{copy.contact.footer}</span><Link href="#top">{copy.contact.back}</Link></footer></SectionDeckShell></SectionDeck>
+    <SectionDeckShell index={4} name="contact"><section className="cta-section" id="contact" data-testid="contact-section"><div className="section-wrap cta-inner"><div className="eyebrow">{copy.contact.eyebrow}</div><h2>{copy.contact.title}</h2><p>{copy.contact.intro}</p><div className="cta-actions"><CopyEmailButton label={copy.contact.email} dataTestId="contact-email" /><CopyPhoneButton label={copy.contact.phone} dataTestId="contact-phone" /><ExternalLinkItem href={links.linkedin} label={copy.contact.linkedin} testId="contact-linkedin"><span><Linkedin size={15} /> {copy.contact.linkedin}</span></ExternalLinkItem><ExternalLinkItem href={links.jobsdb} label={copy.contact.jobsdb} testId="contact-jobsdb"><span><BriefcaseBusiness size={15} /> {copy.contact.jobsdb}</span></ExternalLinkItem></div><PetEasterEgg /></div></section><footer className="footer section-wrap"><span>© 2026 Genevieve Yeung</span><span>{copy.contact.footer}</span><Link href="#top">{copy.contact.back}</Link></footer></SectionDeckShell></SectionDeck>
   </main>;
 }

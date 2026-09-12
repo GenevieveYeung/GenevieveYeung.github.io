@@ -2,6 +2,7 @@
 
 import { Check, Mail, Phone } from "lucide-react";
 import { useState } from "react";
+import { copyToClipboard } from "@/lib/copyToClipboard";
 
 type CopyContactButtonProps = {
   icon: "phone" | "mail";
@@ -16,20 +17,7 @@ export default function CopyContactButton({ icon: Icon, value, copiedLabel, aria
 
   async function copyContact() {
     try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(value);
-      } else {
-        const textarea = document.createElement("textarea");
-        textarea.value = value;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-        const copiedWithFallback = document.execCommand("copy");
-        textarea.remove();
-        if (!copiedWithFallback) throw new Error("Copy command was rejected");
-      }
+      await copyToClipboard(value);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {

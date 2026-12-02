@@ -20,10 +20,10 @@ import WorkExperienceAccordion from "@/components/WorkExperienceAccordion";
 import { links, projectLibrary } from "@/data/portfolio";
 
 const projectCovers: Record<string, string> = {
-  "financial-research-to-report": "/project-media/financial-research-to-report/cover.png",
-  "mas-executive-briefings": "/project-media/mas-executive-briefings/cover.png",
-  "evolutionary-agent-lab": "/project-media/evolutionary-agent-lab/cover.png",
-  "arin5203-agent-intervention": "/project-media/arin5203-agent-intervention/cover.png",
+  "financial-research-to-report": "/project-media/financial-research-to-report/cover.webp",
+  "mas-executive-briefings": "/project-media/mas-executive-briefings/cover.webp",
+  "evolutionary-agent-lab": "/project-media/evolutionary-agent-lab/cover.webp",
+  "arin5203-agent-intervention": "/project-media/arin5203-agent-intervention/cover.webp",
   "vgrf-koa-prediction": "/project-media/vgrf-koa-prediction/cover.png",
   medisim: "/project-media/medisim/cover.jpg",
   "fall-detection-system": "/project-media/fall-detection-system/cover.png",

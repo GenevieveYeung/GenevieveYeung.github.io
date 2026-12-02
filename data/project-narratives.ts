@@ -14,6 +14,7 @@ export type ProjectNarrative = {
   results?: ProjectResult[];
   paper?: { label: string; href: string };
   repo?: string;
+  note?: string;
 };
 
 export const projectNarratives: Record<"en" | "zh-CN" | "zh-HK", Record<string, ProjectNarrative>> = {

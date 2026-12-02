@@ -78,7 +78,7 @@ async function imageAudit(page: import("@playwright/test").Page, dpr: number) {
 
 function isQualityCandidate(image: Record<string, string | number>) {
   const source = `${image.currentSrc || ""} ${image.src || ""}`;
-  return /genevieve-hero|photography|project-media|credentials|brand\//i.test(source);
+  return /genevieve-portrait|photography|project-media|credentials|brand\//i.test(source);
 }
 
 test.describe.configure({ mode: "serial" });
@@ -228,14 +228,14 @@ test("portfolio full-site self-audit", async ({ browser }) => {
         const projects = page.getByTestId("projects-section");
         await projects.scrollIntoViewIfNeeded();
         const projectRows = projects.getByTestId("project-row");
-        await expect(projectRows).toHaveCount(7);
+        await expect(projectRows).toHaveCount(11);
         await expect(projects.getByRole("tab")).toHaveCount(5);
         for (const filterName of ["MACHINE LEARNING", "COMPUTER VISION", "LLM APPLICATIONS", "AI SYSTEMS"]) {
           await projects.getByRole("tab", { name: filterName }).click();
           await expect(projects.getByTestId("project-row"), `${filterName} filter is empty`).not.toHaveCount(0);
         }
         await projects.getByRole("tab", { name: "ALL" }).click();
-        await expect(projects.getByTestId("project-row")).toHaveCount(7);
+        await expect(projects.getByTestId("project-row")).toHaveCount(11);
         await projects.getByRole("tab", { name: "MACHINE LEARNING" }).click();
         await expect(projects.getByTestId("project-row")).toHaveCount(1);
         const projectTitleAccents = await projects.getByTestId("project-row").evaluateAll(rows => rows.map(row => {

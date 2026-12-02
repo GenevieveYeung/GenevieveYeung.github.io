@@ -1,4 +1,5 @@
 export type Locale = "en" | "zh-CN" | "zh-HK";
+import { agentProjectContent } from "@/data/agent-projects";
 import { naturalPhotographyContent, naturalProjectContent, naturalReadingContent, naturalUi, naturalWorkContent } from "@/data/i18n-natural";
 import { workCopyOverrides } from "@/data/work-copy";
 import { projectNarratives, type ProjectNarrative } from "@/data/project-narratives";
@@ -196,9 +197,9 @@ const mergeProjectCopy = (locale: Locale, base: Record<string, ProjectNarrative>
 
 export const workContent = { en: baseWorkContent.en.map((item, index) => ({ ...item, tag: workTags[index] })), ...chineseWorkContent } as const;
 export const projectContent: Record<Locale, Record<string, ProjectNarrative>> = {
-  en: mergeProjectCopy("en", baseProjectContent.en),
-  "zh-CN": chineseProjectContent["zh-CN"],
-  "zh-HK": chineseProjectContent["zh-HK"],
+  en: { ...mergeProjectCopy("en", baseProjectContent.en), ...agentProjectContent.en },
+  "zh-CN": { ...chineseProjectContent["zh-CN"], ...agentProjectContent["zh-CN"] },
+  "zh-HK": { ...chineseProjectContent["zh-HK"], ...agentProjectContent["zh-HK"] },
 };
 export const readingContent = { en: baseReadingContent.en, ...chineseReadingContent } as const;
 export const photographyContent = { en: basePhotographyContent.en, ...chinesePhotographyContent } as const;

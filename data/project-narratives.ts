@@ -13,6 +13,7 @@ export type ProjectNarrative = {
   methods?: string[];
   results?: ProjectResult[];
   paper?: { label: string; href: string };
+  repo?: string;
 };
 
 export const projectNarratives: Record<"en" | "zh-CN" | "zh-HK", Record<string, ProjectNarrative>> = {

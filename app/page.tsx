@@ -20,6 +20,10 @@ import WorkExperienceAccordion from "@/components/WorkExperienceAccordion";
 import { links, projectLibrary } from "@/data/portfolio";
 
 const projectCovers: Record<string, string> = {
+  "financial-research-to-report": "/project-media/financial-research-to-report/cover.png",
+  "mas-executive-briefings": "/project-media/mas-executive-briefings/cover.png",
+  "evolutionary-agent-lab": "/project-media/evolutionary-agent-lab/cover.png",
+  "arin5203-agent-intervention": "/project-media/arin5203-agent-intervention/cover.png",
   "vgrf-koa-prediction": "/project-media/vgrf-koa-prediction/cover.png",
   medisim: "/project-media/medisim/cover.jpg",
   "fall-detection-system": "/project-media/fall-detection-system/cover.png",
@@ -52,7 +56,7 @@ export default function Home() {
           <div className="hero-fact hero-fact--education"><GraduationCap size={15} aria-hidden="true" /><div className="hero-education-copy"><strong>{copy.hero.degree}</strong><span><small>{copy.hero.major}</small><b><span aria-hidden="true">→</span>{copy.hero.masters}</b></span></div></div>
         </div>
       </div>
-      <div className="hero-photo-wrap"><HeroSkillField /><div className="photo-frame" data-testid="hero-portrait"><Image src="/images/genevieve-hero.jpg" alt={`${copy.hero.greeting} in a Hong Kong travel setting`} fill priority sizes="(max-width: 800px) 100vw, 46vw" /></div><div className="photo-caption">{copy.hero.caption}</div></div>
+      <div className="hero-photo-wrap"><HeroSkillField /><div className="photo-frame" data-testid="hero-portrait"><Image src="/images/genevieve-portrait.jpg" alt="Portrait of Genevieve Yeung" fill priority sizes="(max-width: 800px) 100vw, 46vw" /></div><div className="photo-caption">{copy.hero.caption}</div></div>
     </section>
 
     <SectionDeck><SectionDeckShell index={0} name="work"><section className="main-content-section section-wrap" id="work" data-testid="work-section"><div className="main-section-heading"><div className="eyebrow">{copy.work.eyebrow}</div><h2>{copy.work.title}</h2><p>{copy.work.intro}</p></div><WorkExperienceAccordion /></section></SectionDeckShell>

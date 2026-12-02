@@ -18,6 +18,10 @@ const filterTags: Record<Exclude<ProjectFilter, "ALL">, string> = {
   "AI SYSTEMS": "AI Systems",
 };
 const projectTaxonomy: Record<string, string[]> = {
+  "financial-research-to-report": ["LLM Applications"],
+  "mas-executive-briefings": ["AI Systems"],
+  "evolutionary-agent-lab": ["AI Systems"],
+  "arin5203-agent-intervention": ["AI Systems"],
   "vgrf-koa-prediction": ["Machine Learning"],
   medisim: ["LLM Applications"],
   "fall-detection-system": ["Computer Vision"],
@@ -26,22 +30,23 @@ const projectTaxonomy: Record<string, string[]> = {
   "colon-gland-segmentation": ["Computer Vision"],
   "aiot-edge-cloud-scheduling": ["AI Systems"],
 };
-const projectCoverDimensions: Record<string, { width: number; height: number }> = { "vgrf-koa-prediction": { width: 1563, height: 726 }, medisim: { width: 1902, height: 711 }, "fall-detection-system": { width: 1803, height: 441 }, emopet: { width: 1758, height: 906 }, parkincare: { width: 1356, height: 471 }, "colon-gland-segmentation": { width: 1437, height: 423 } };
-const projectIconSources: Record<string, string> = { "vgrf-koa-prediction": "/icons/portfolio/project-vgrf-koa.png", medisim: "/icons/portfolio/project-medisim.png", "fall-detection-system": "/icons/portfolio/project-fall-detection.png", emopet: "/icons/portfolio/project-emopet.png", parkincare: "/icons/portfolio/project-parkin-care.png", "colon-gland-segmentation": "/icons/portfolio/project-colon-gland.png", "aiot-edge-cloud-scheduling": "/icons/portfolio/project-aiot-scheduling.png" };
+const projectCoverDimensions: Record<string, { width: number; height: number }> = { "financial-research-to-report": { width: 3804, height: 1320 }, "mas-executive-briefings": { width: 3804, height: 1320 }, "evolutionary-agent-lab": { width: 3804, height: 1320 }, "arin5203-agent-intervention": { width: 3804, height: 1320 }, "vgrf-koa-prediction": { width: 1563, height: 726 }, medisim: { width: 1902, height: 711 }, "fall-detection-system": { width: 1803, height: 441 }, emopet: { width: 1758, height: 906 }, parkincare: { width: 1356, height: 471 }, "colon-gland-segmentation": { width: 1437, height: 423 } };
+const projectIconSources: Record<string, string> = { "financial-research-to-report": "/icons/portfolio/project-research-report.png", "mas-executive-briefings": "/icons/portfolio/project-briefings.png", "evolutionary-agent-lab": "/icons/portfolio/project-agent-lab.png", "arin5203-agent-intervention": "/icons/portfolio/project-agent-safety.png", "vgrf-koa-prediction": "/icons/portfolio/project-vgrf-koa.png", medisim: "/icons/portfolio/project-medisim.png", "fall-detection-system": "/icons/portfolio/project-fall-detection.png", emopet: "/icons/portfolio/project-emopet.png", parkincare: "/icons/portfolio/project-parkin-care.png", "colon-gland-segmentation": "/icons/portfolio/project-colon-gland.png", "aiot-edge-cloud-scheduling": "/icons/portfolio/project-aiot-scheduling.png" };
 
 function ProjectIcon({ slug }: { slug: string }) { return <PortfolioIcon src={projectIconSources[slug]} />; }
 
 function ProjectDetails({ project, cover, locale }: { project: (typeof projectLibrary)[number]; cover: string | null; locale: "en" | "zh-CN" | "zh-HK" }) {
   const localized = projectContent[locale][project.slug] ?? projectContent.en[project.slug];
   const cleanLabels = useLanguage().copy.projects;
-  const labels = locale === "en" ? { contribution: "My Contribution", methods: "Methods & Tools", highlights: "Project highlights" } : locale === "zh-CN" ? { contribution: "我的工作", methods: "方法与工具", highlights: "项目亮点" } : { contribution: "我的工作", methods: "方法與工具", highlights: "項目亮點" };
+  const labels = locale === "en" ? { contribution: "My Contribution", methods: "Methods & Tools", highlights: "Project highlights", repo: "View on GitHub" } : locale === "zh-CN" ? { contribution: "我的工作", methods: "方法与工具", highlights: "项目亮点", repo: "在 GitHub 查看" } : { contribution: "我的工作", methods: "方法與工具", highlights: "項目亮點", repo: "在 GitHub 查看" };
   const uniqueHighlights = localized.highlights.filter(highlight => !localized.results?.some(result => highlight.includes(result.value)));
   return <div className="project-dossier project-detail-body project-row-body">
     <div className="project-dossier-lead"><div><p className="project-thesis">{localized.summary}</p></div><div className="project-pull-stat">{localized.results?.map(result => <div className="project-pull-stat-item" key={`${result.value}-${result.label}`}><strong>{result.value}</strong><span>{result.label}</span></div>) ?? <div className="project-pull-stat-item"><strong>{project.metric}</strong><span>{localized.detail}</span></div>}</div></div>
-    {cover && <div className="project-image-wrap"><Image className="project-cover" src={cover} width={projectCoverDimensions[project.slug]?.width ?? 1600} height={projectCoverDimensions[project.slug]?.height ?? 900} sizes="(max-width: 700px) calc(100vw - 76px), 1060px" priority={project.slug === "vgrf-koa-prediction"} alt={`${localized.title} project figure`} /></div>}
+    {cover && <div className="project-image-wrap"><Image className="project-cover" src={cover} width={projectCoverDimensions[project.slug]?.width ?? 1600} height={projectCoverDimensions[project.slug]?.height ?? 900} sizes="(max-width: 700px) calc(100vw - 76px), 1060px" priority={project.number === "01"} alt={`${localized.title} project figure`} /></div>}
     {localized.process?.length ? <div className="project-process"><span className="project-detail-label">{localized.processHeading}</span><div className="project-process-grid">{localized.process.map(step => <article key={step.kicker}><span>{step.kicker}</span><strong>{step.title}</strong><p>{step.detail}</p></article>)}</div></div> : null}
     <div className="project-dossier-support"><div><span className="project-detail-label">{cleanLabels.contribution}</span><p>{localized.contribution.split("\n\n").map((paragraph, index) => <span className="project-copy-paragraph" key={`${project.slug}-contribution-${index}`}>{paragraph}</span>)}</p></div><div><span className="project-detail-label">{cleanLabels.methods}</span><p>{localized.methods?.map(method => <span className="project-method" key={method}>{method}</span>) ?? project.tools}</p></div></div>
     {uniqueHighlights.length ? <ul className="project-highlights" aria-label={cleanLabels.highlights}>{uniqueHighlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul> : null}
+    {localized.repo && <a className="project-award project-repo-link" href={localized.repo} target="_blank" rel="noopener noreferrer">{labels.repo} ↗</a>}
     {localized.award && <div className="project-award">{localized.award}</div>}
   </div>;
 }

@@ -2889,3 +2889,8 @@ html[lang^="zh"] body{font-family:Manrope,"PingFang HK","PingFang SC","Microsoft
 
 .hkmc-experience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;width:100%}.hkmc-experience-block{min-width:0;padding-top:15px;border-top:1px solid #d8e0eb}.hkmc-experience-block-heading{display:flex;align-items:baseline;gap:12px;margin-bottom:13px}.hkmc-experience-block-heading>span{flex:none;color:var(--blue);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em}.hkmc-experience-block-heading h3{margin:0;color:#172033;font-size:18px;line-height:1.25;letter-spacing:-.025em}.hkmc-experience-block-copy{display:flex;flex-direction:column;gap:12px}.hkmc-experience-block-copy p{margin:0;color:#53657e;font-size:15px;line-height:1.62}.hkmc-experience-block-copy p+p{margin-top:0}
 @media (max-width:820px){.hkmc-experience-grid{grid-template-columns:1fr;gap:20px}.hkmc-experience-block-heading h3{font-size:17px}.hkmc-experience-block-copy p{font-size:15px}}
+
+/* December 2026: portrait crop and project links. */
+.photo-frame img{object-position:50% 62%}
+.project-repo-link{width:max-content;max-width:100%;text-decoration:none}
+.project-repo-link:hover{text-decoration:underline}

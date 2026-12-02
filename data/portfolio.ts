@@ -7,6 +7,7 @@ export const links = {
   email: `mailto:${contactDetails.email}`,
   phone: `tel:${contactDetails.phone.replace(/\s+/g, "")}`,
   linkedin: "https://www.linkedin.com/in/siu-kwun-yeung-114b4b2b7",
+  github: "https://github.com/HelloWorld2333666",
   jobsdb: "https://hk.jobsdb.com/profiles/siukwun-yeung-bstvmqtfcs",
   xiaohongshu: "https://www.xiaohongshu.com/user/profile/5c28979b000000000501f290?xsec_token=YBJHKc3JttUBchJqVZsD8jlf8UoWTUV-lOVtUkcim0Q9E=&xsec_source=app_share&xhsshare=WeixinSession&appuid=5c28979b000000000501f290&apptime=1786347824&share_id=83aeb314271c4afda9808224638087ec",
 };

@@ -2,13 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { BriefcaseBusiness, GraduationCap, Linkedin } from "lucide-react";
+import { BriefcaseBusiness, Github, GraduationCap, Linkedin } from "lucide-react";
 import AcademicJourneyMotion from "@/components/AcademicJourneyMotion";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import CopyPhoneButton from "@/components/CopyPhoneButton";
 import CredentialViewer from "@/components/CredentialViewer";
 import HeroMountainReveal from "@/components/HeroMountainReveal";
-import HeroSkillField from "@/components/HeroSkillField";
 import LanguageProvider, { useLanguage } from "@/components/LanguageProvider";
 import PetEasterEgg from "@/components/PetEasterEgg";
 import PhotographyJournal from "@/components/PhotographyJournal";
@@ -17,6 +16,7 @@ import ResponsiveNav from "@/components/ResponsiveNav";
 import SectionDeck, { SectionDeckObserver, SectionDeckShell } from "@/components/SectionDeck";
 import SelectedReading from "@/components/SelectedReading";
 import WorkExperienceAccordion from "@/components/WorkExperienceAccordion";
+import { heroProfile } from "@/data/hero-profile";
 import { links, projectLibrary } from "@/data/portfolio";
 
 const projectCovers: Record<string, string> = {
@@ -38,25 +38,39 @@ function ExternalLinkItem({ href, label, children, testId }: { href?: string; la
 }
 export default function Home() {
   const { copy, locale } = useLanguage();
+  const profile = heroProfile[locale];
   const projectMedia = Object.fromEntries(projectLibrary.map(project => [project.slug, projectCovers[project.slug] || null]));
   return <main>
     <ResponsiveNav />
     <SectionDeckObserver />
 
-    <section className="personal-hero section-wrap" id="top" data-testid="hero">
-      <HeroMountainReveal />
-      <div className="hero-personal-copy">
-        <div className="eyebrow eyebrow--friendly">{copy.hero.greeting} <span className="eyebrow-dot" /></div>
-        <h1>{copy.hero.heading}</h1>
-        <div className="hero-location-line">{locale === "en" ? <><span>{copy.hero.location}</span> <em>Hong Kong.</em></> : <em>{locale === "zh-CN" ? "现居香港" : "現居香港"}</em>}</div>
-        <p className="hero-lede">{copy.hero.lede}</p>
-        <div className="hero-actions"><a className="button button--primary" href="#work">{copy.hero.work}</a><CopyPhoneButton label={copy.contact.phone} dataTestId="hero-phone" /><CopyEmailButton label={copy.hero.email} dataTestId="hero-email" /></div>
-        <div className="hero-facts">
-          <div className="hero-fact hero-fact--profile"><span>{copy.hero.profile}</span></div>
-          <div className="hero-fact hero-fact--education"><GraduationCap size={15} aria-hidden="true" /><div className="hero-education-copy"><strong>{copy.hero.degree}</strong><span><small>{copy.hero.major}</small><b><span aria-hidden="true">→</span>{copy.hero.masters}</b></span></div></div>
+    <section className="profile-hero" id="top" data-testid="hero">
+      <div className="profile-cover">
+        <HeroMountainReveal />
+        <div className="section-wrap profile-cover-inner">
+          <div className="profile-portrait" data-testid="hero-portrait">
+            <Image src="/images/genevieve-portrait.jpg" alt={profile.portraitAlt} fill priority sizes="236px" />
+          </div>
+          <div className="profile-headline">
+            <p className="profile-eyebrow">{profile.eyebrow}</p>
+            <h1>{profile.headline.map((line, index) => <span key={line}>{index > 0 && locale === "en" ? " " : ""}{line}</span>)}</h1>
+          </div>
         </div>
       </div>
-      <div className="hero-photo-wrap"><HeroSkillField /><div className="photo-frame" data-testid="hero-portrait"><Image src="/images/genevieve-portrait.jpg" alt="Portrait of Genevieve Yeung" fill priority sizes="(max-width: 800px) 100vw, 46vw" /></div><div className="photo-caption">{copy.hero.caption}</div></div>
+      <div className="section-wrap profile-intro">
+        <p className="profile-name">Genevieve Yeung</p>
+        <p className="profile-positioning">{profile.positioning}</p>
+        <p className="profile-meta">{profile.place}</p>
+        <p className="profile-meta">{profile.education}</p>
+        <p className="profile-meta">{profile.masters}</p>
+        <div className="profile-actions">
+          <a className="button button--primary" href="#work">{copy.hero.work}</a>
+          <CopyEmailButton label={profile.email} dataTestId="hero-email" />
+          <CopyPhoneButton label={profile.call} dataTestId="hero-phone" />
+          <ExternalLinkItem href={links.linkedin} label="LinkedIn" testId="hero-linkedin"><span><Linkedin size={15} /> LinkedIn</span></ExternalLinkItem>
+          <ExternalLinkItem href={links.github} label="GitHub" testId="hero-github"><span><Github size={15} /> GitHub</span></ExternalLinkItem>
+        </div>
+      </div>
     </section>
 
     <SectionDeck><SectionDeckShell index={0} name="work"><section className="main-content-section section-wrap" id="work" data-testid="work-section"><div className="main-section-heading"><div className="eyebrow">{copy.work.eyebrow}</div><h2>{copy.work.title}</h2><p>{copy.work.intro}</p></div><WorkExperienceAccordion /></section></SectionDeckShell>

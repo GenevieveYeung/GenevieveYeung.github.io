@@ -45,12 +45,6 @@ export default function ResponsiveNav() {
           {navItems.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
         </div>
         <div className="nav-contact">
-          <CopyContactButton icon="phone" value={contactDetails.phone} copiedLabel={copy.nav.phoneCopied} ariaLabel={copy.nav.phone} />
-          <CopyContactButton icon="mail" value={contactDetails.email} copiedLabel={copy.nav.emailCopied} ariaLabel={copy.nav.email} />
-          <span className="nav-professional-links">
-            <ExternalNavLink href={links.linkedin} label={copy.nav.linkedin}><Linkedin size={16} /></ExternalNavLink>
-            <ExternalNavLink href={links.jobsdb} label={copy.nav.jobsdb}><BriefcaseBusiness size={16} /></ExternalNavLink>
-          </span>
           {languageControls}
         </div>
         <button

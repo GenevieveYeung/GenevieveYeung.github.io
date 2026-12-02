@@ -109,7 +109,8 @@ export const agentProjectContent: Record<Locale, Record<string, ProjectNarrative
           "label": "Project tests passed in Oct 2026"
         }
       ],
-      "repo": "https://github.com/Martin-CYL/MAS-for-Real-time-Monitoring-and-Executive-Briefings"
+      "repo": "https://github.com/Martin-CYL/MAS-for-Real-time-Monitoring-and-Executive-Briefings",
+      "report": "/reports/chipscope-sample.html"
     },
     "evolutionary-agent-lab": {
       "title": "AgentFlow — Multi-Agent Task Planning & Automated Execution",
@@ -325,7 +326,8 @@ export const agentProjectContent: Record<Locale, Record<string, ProjectNarrative
           "label": "2026 年 10 月通过的项目测试"
         }
       ],
-      "repo": "https://github.com/Martin-CYL/MAS-for-Real-time-Monitoring-and-Executive-Briefings"
+      "repo": "https://github.com/Martin-CYL/MAS-for-Real-time-Monitoring-and-Executive-Briefings",
+      "report": "/reports/chipscope-sample.html"
     },
     "evolutionary-agent-lab": {
       "title": "AgentFlow — 多智能体任务规划与自动执行",
@@ -541,7 +543,8 @@ export const agentProjectContent: Record<Locale, Record<string, ProjectNarrative
           "label": "2026 年 10 月通過的項目測試"
         }
       ],
-      "repo": "https://github.com/Martin-CYL/MAS-for-Real-time-Monitoring-and-Executive-Briefings"
+      "repo": "https://github.com/Martin-CYL/MAS-for-Real-time-Monitoring-and-Executive-Briefings",
+      "report": "/reports/chipscope-sample.html"
     },
     "evolutionary-agent-lab": {
       "title": "AgentFlow — 多智能體任務規劃與自動執行",

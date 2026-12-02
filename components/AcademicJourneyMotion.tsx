@@ -51,6 +51,12 @@ export default function AcademicJourneyMotion({ id, ...props }: AcademicJourneyM
   const academicMajorLabel = locale === "zh-CN" ? "第二专业" : locale === "zh-HK" ? "第二專業" : copy.academic.majorLabel;
   const wcsstPaperLabel = locale === "zh-CN" ? "阅读 WCSST 2025 论文" : locale === "zh-HK" ? "閱讀 WCSST 2025 論文" : "Read the WCSST 2025 paper";
   const credentialTitle = locale === "zh-CN" ? "理工大学学位证书" : locale === "zh-HK" ? "理工大學學位證書" : "POLYU DEGREE CREDENTIAL";
+  const ranking = {
+    en: { text: "Ranked 2nd of 52", title: "Programme ranking", trigger: "View ranking letter" },
+    "zh-CN": { text: "专业排名第 2 / 52", title: "专业排名证明", trigger: "查看排名证明" },
+    "zh-HK": { text: "專業排名第 2 / 52", title: "專業排名證明", trigger: "查看排名證明" },
+  }[locale];
+  const rankingLetter = <CredentialViewer icon="degree" title={ranking.title} subtitle={`${copy.academic.polyuDegree} · ${ranking.text} · 2025/26`} image="/credentials/polyu-programme-ranking.jpg" imageWidth={1272} imageHeight={1800} alt="PolyU letter confirming a programme ranking of 2nd among 52 graduates, with private details covered" triggerLabel={ranking.trigger} />;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -207,7 +213,7 @@ export default function AcademicJourneyMotion({ id, ...props }: AcademicJourneyM
               <div className="academic-journey-discipline">{copy.academic.polyuDegree}</div>
               <div className="academic-journey-secondary"><span>{academicMajorLabel}</span><strong>{copy.academic.major}</strong></div>
             <div className="academic-journey-university">{copy.academic.polyu}</div>
-              <div className="academic-journey-achievement"><GraduationCap size={16} aria-hidden="true" /><strong>{copy.academic.honours}</strong><span>·</span><span>{copy.academic.gpa}</span></div>
+              <div className="academic-journey-achievement"><GraduationCap size={16} aria-hidden="true" /><strong>{copy.academic.honours}</strong><span>·</span><span>{copy.academic.gpa}</span><span>·</span><strong>{ranking.text}</strong></div>
             <CredentialViewer
               icon="degree"
               title={credentialTitle}
@@ -216,6 +222,7 @@ export default function AcademicJourneyMotion({ id, ...props }: AcademicJourneyM
               alt="PolyU degree certificate for Yeung Siu Kwun"
               triggerLabel={copy.academic.degreeCredential}
             />
+            {rankingLetter}
           </div>
           </div>
 
@@ -295,7 +302,7 @@ export default function AcademicJourneyMotion({ id, ...props }: AcademicJourneyM
                 <span className="academic-vertical-period">{copy.academic.periodPolyu}</span>
                 <h3>{copy.academic.polyuDegree}</h3>
                 <div className="academic-vertical-secondary"><span>{academicMajorLabel}</span><strong>{copy.academic.major}</strong></div>
-                <div className="academic-vertical-honours"><GraduationCap size={15} aria-hidden="true" /><strong>{copy.academic.honours}</strong><span>·</span><span>{copy.academic.gpa}</span></div>
+                <div className="academic-vertical-honours"><GraduationCap size={15} aria-hidden="true" /><strong>{copy.academic.honours}</strong><span>·</span><span>{copy.academic.gpa}</span><span>·</span><strong>{ranking.text}</strong></div>
                 <CredentialViewer
                   icon="degree"
                   title={credentialTitle}
@@ -304,6 +311,7 @@ export default function AcademicJourneyMotion({ id, ...props }: AcademicJourneyM
                   alt="PolyU degree certificate for Yeung Siu Kwun"
                   triggerLabel={copy.academic.degreeCredential}
                 />
+                {rankingLetter}
               </article>
 
               <div className="academic-vertical-milestones" aria-label="Undergraduate milestones associated with PolyU">

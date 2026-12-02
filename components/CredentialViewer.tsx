@@ -74,7 +74,7 @@ export default function CredentialViewer({ title, subtitle, image, alt, triggerL
             <X size={20} aria-hidden="true" />
           </button>
         </div>
-        <div className="credential-lightbox__document">
+        <div className={`credential-lightbox__document${imageHeight > imageWidth ? " credential-lightbox__document--tall" : ""}`}>
           <Image src={image} alt={alt} width={imageWidth} height={imageHeight} sizes="(max-width: 650px) 100vw, 1100px" />
         </div>
       </div>

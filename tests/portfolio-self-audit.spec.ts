@@ -229,8 +229,8 @@ test("portfolio full-site self-audit", async ({ browser }) => {
         await projects.scrollIntoViewIfNeeded();
         const projectRows = projects.getByTestId("project-row");
         await expect(projectRows).toHaveCount(11);
-        await expect(projects.getByRole("tab")).toHaveCount(5);
-        for (const filterName of ["MACHINE LEARNING", "COMPUTER VISION", "LLM APPLICATIONS", "AI SYSTEMS"]) {
+        await expect(projects.getByRole("tab")).toHaveCount(6);
+        for (const filterName of ["MACHINE LEARNING", "COMPUTER VISION", "LLM APPLICATIONS", "AI AGENTS", "AI SYSTEMS"]) {
           await projects.getByRole("tab", { name: filterName }).click();
           await expect(projects.getByTestId("project-row"), `${filterName} filter is empty`).not.toHaveCount(0);
         }

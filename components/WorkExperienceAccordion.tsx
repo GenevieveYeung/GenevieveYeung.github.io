@@ -11,16 +11,16 @@ import { hkmcExperience, type HkmcBlock } from "@/data/hkmc-experience";
 
 type WorkItem = { period: string; role: string; org: string; supporting?: string; tag?: string; featured?: boolean; bullets: string[] };
 const workIconSources = [
-  "/icons/portfolio/hkmc-automation.png",
-  "/icons/portfolio/polyu-biomechanics-research.png",
-  "/icons/portfolio/polyu-medical-image-annotator.png",
-  "/icons/portfolio/claire-biomechanics-rd.png",
-  "/icons/portfolio/clinical-data-collection.png",
-  "/icons/portfolio/hsb-biomedical-data.png",
+  "/brand/work-hkmc.png",
+  "/brand/work-hksb.png",
+  "/brand/work-polyu.png",
+  "/brand/work-polyu.png",
+  "/brand/work-claire.png",
+  "/brand/work-polyu.png",
 ];
 
 function WorkIcon({ index }: { index: number }) {
-  return <PortfolioIcon src={workIconSources[index]} />;
+  return <PortfolioIcon src={workIconSources[index]} className="work-logo" />;
 }
 
 function HkmcBlocks({ blocks }: { blocks: readonly HkmcBlock[] }) {

@@ -49,7 +49,7 @@ export default function Home() {
         <HeroMountainReveal />
         <div className="section-wrap profile-cover-inner">
           <div className="profile-portrait" data-testid="hero-portrait">
-            <Image src="/images/genevieve-portrait.jpg" alt={profile.portraitAlt} fill priority sizes="236px" />
+            <Image src="/images/genevieve-portrait.jpg" alt={profile.portraitAlt} fill priority sizes="350px" />
           </div>
           <div className="profile-headline">
             <p className="profile-eyebrow">{profile.eyebrow}</p>
@@ -58,17 +58,23 @@ export default function Home() {
         </div>
       </div>
       <div className="section-wrap profile-intro">
+        <div className="profile-details">
         <p className="profile-name">Genevieve Yeung</p>
         <p className="profile-positioning">{profile.positioning}</p>
         <p className="profile-meta">{profile.place}</p>
-        <p className="profile-meta">{profile.education}</p>
         <p className="profile-meta">{profile.masters}</p>
+        <p className="profile-meta">{profile.education}</p>
         <div className="profile-actions">
           <a className="button button--primary" href="#work">{copy.hero.work}</a>
           <CopyEmailButton label={profile.email} dataTestId="hero-email" />
           <CopyPhoneButton label={profile.call} dataTestId="hero-phone" />
           <ExternalLinkItem href={links.linkedin} label="LinkedIn" testId="hero-linkedin"><span><Linkedin size={15} /> LinkedIn</span></ExternalLinkItem>
           <ExternalLinkItem href={links.github} label="GitHub" testId="hero-github"><span><Github size={15} /> GitHub</span></ExternalLinkItem>
+        </div>
+        </div>
+        <div className="profile-schools">
+          <div><Image src="/brand/hkust-emblem.png" alt="" width={48} height={48} /><strong>{profile.hkust}</strong></div>
+          <div><Image src="/brand/polyu-emblem.png" alt="" width={48} height={48} /><strong>{profile.polyu}</strong></div>
         </div>
       </div>
     </section>

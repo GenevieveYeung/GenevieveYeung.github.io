@@ -39,14 +39,14 @@ This knowledge base is restricted to information visible on the current public p
 - Dates: May 2026 – Aug 2026
 - Public descriptor: FINANCIAL RISK
 - Public text:
-  - Automated legacy Excel/VBA, PDF and Word-based financial workflows in Python, covering portfolio reporting, cash-flow and loan-position reconciliation, and board-paper updates, with validation and exception controls.
-  - Developed a Codex Agent Skill to turn validated financial research and source materials into structured, management-ready PowerPoint presentations.
-  - Monitored portfolio credit quality through exposure, internal ratings, credit-risk status and Stage 1 Expected Credit Loss (ECL), including monthly rating and risk-status movements.
-  - Reviewed counterparty credit quality by reconciling internal and external ratings, investigating rating drivers and updating financial and limit-basis information from annual reports.
-  - Researched emerging credit and market risks across data-centre infrastructure and the Middle East/GCC, covering corporate fundamentals, sovereign resilience, sector exposure and market developments.
-  - Built base and downside views to identify how external shocks could transmit through earnings, fiscal conditions, financing costs and market pricing.
-  - Supported ALM-related research by reviewing asset and liability tenor assumptions, base and adverse scenarios, and related liquidity and interest-rate risks.
-  - Reviewed historical claims and peer practices to support broader discussion of ALM risks and monitoring approaches.
+  - Automation & Reporting: Automated legacy Excel/VBA, PDF and Word-based financial workflows in Python, covering portfolio reporting, cash-flow and loan-position reconciliation, board-paper updates, data validation and exception handling.
+  - Developing Power BI workflows to consolidate raw financial data into structured visual reports. Developed a Codex Agent Skill for financial research and management-ready PowerPoint generation.
+  - Credit Risk & Counterparty Review: Monitored portfolio credit exposure, internal ratings, credit-risk status and Stage 1 Expected Credit Loss (ECL), including monthly rating and risk-status movements.
+  - Supported annual counterparty reviews and internal risk-report updates using Bloomberg, Moody’s, S&P Global Ratings, Fitch Ratings and annual reports to assess financial performance, rating changes, outlooks and credit-limit information.
+  - Market & Sector Research: Researched corporate developments, negative news and emerging financial risks across AI and semiconductors, data-centre infrastructure, banking, insurance, mortgage-backed securities and sovereign debt, including the Middle East/GCC.
+  - Assessed potential impacts of adverse events through company financial statements, cash flows, business-segment revenue contributions and risk-mitigation measures, considering how external shocks could affect earnings, financing costs and credit quality under base and downside scenarios.
+  - ALM & Scenario Analysis: Performed asset–liability management (ALM) gap calculations using annual projected cash flows under different spread assumptions, income scenarios, reference years and investment tenors, and prepared corresponding analysis tables and visualisations.
+  - Assisted in compiling and organising ALM research materials, including asset and liability weighted-average lives (WAL), reinvestment, liquidity and interest-rate risks, historical claims and peer risk management practices.
 
 ### Biomedical Data Analysis Intern — Hong Kong Society for the Blind
 
@@ -170,6 +170,7 @@ This knowledge base is restricted to information visible on the current public p
 ## Public skills and tools
 
 - Hero skills: Machine Learning; Applied AI; Data Automation.
+- Finance skills: Power BI (developing); Bloomberg; financial statement analysis; credit rating research; counterparty risk monitoring; ALM gap analysis; scenario analysis.
 - Publicly named tools/methods: Python; MATLAB; BlazePose; MediaPipe Pose; Random Forest; Ollama; LLM Applications; EEG; STFT; wavelet denoising; CNN-GRU; CNN-LSTM; ResNet; Unity; RFID; Arduino; HX711; U-Net; Attention U-Net; Swin U-Net; V-Net; OpenSim; C3D; EMG; fNIRS; HbO; HbR; HbT.
 - The public site shows local and API-based LLMs for MediSim and local Ollama conversation for EmoPet. It does not disclose additional personal provider experimentation details, so those are not included here.
 

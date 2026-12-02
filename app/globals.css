@@ -2896,7 +2896,7 @@ html[lang^="zh"] body{font-family:Manrope,"PingFang HK","PingFang SC","Microsoft
 .project-note{margin:16px 0 0;color:#75849a;font-size:12px;line-height:1.5}
 
 /* Profile hero: photographic cover above, white profile area below, one shared text edge. */
-.profile-hero{--portrait:232px;--portrait-gap:52px;--portrait-overlap:80px;background:#fff;border-bottom:1px solid rgba(15,23,42,.07)}
+.profile-hero{--portrait:348px;--portrait-gap:52px;--portrait-overlap:176px;background:#fff;border-bottom:1px solid rgba(15,23,42,.07)}
 .profile-cover{position:relative;isolation:isolate}
 .profile-cover-inner{position:relative;z-index:1;display:grid;grid-template-columns:var(--portrait) minmax(0,1fr);column-gap:var(--portrait-gap);align-items:end;min-height:326px}
 .profile-headline{padding:48px 0 44px}
@@ -2921,12 +2921,12 @@ html[lang^="zh"] body{font-family:Manrope,"PingFang HK","PingFang SC","Microsoft
   .profile-hero .profile-intro{padding-left:calc(var(--compact-gutter,32px) + var(--portrait) + var(--portrait-gap))}
 }
 @media (max-width:900px){
-  .profile-hero{--portrait:180px;--portrait-gap:36px;--portrait-overlap:60px}
+  .profile-hero{--portrait:260px;--portrait-gap:28px;--portrait-overlap:130px}
   .profile-cover-inner{min-height:300px}
-  .profile-headline h1{font-size:clamp(38px,5.6vw,50px)}
+  .profile-headline h1{font-size:clamp(30px,4.8vw,43px)}
 }
 @media (max-width:650px){
-  .profile-hero{--portrait:156px;--portrait-overlap:62px}
+  .profile-hero{--portrait:228px;--portrait-overlap:100px}
   .profile-hero .section-wrap{padding-inline:20px}
   .profile-cover-inner{grid-template-columns:minmax(0,1fr);row-gap:24px;min-height:0}
   .profile-headline{grid-row:1;padding:38px 0 0}
@@ -2948,3 +2948,24 @@ html[lang^="zh"] body{font-family:Manrope,"PingFang HK","PingFang SC","Microsoft
   .academic-vertical-honours strong:last-child{flex-basis:100%;padding-left:22px}
   .academic-vertical-honours span:nth-last-child(2){display:none}
 }
+
+/* Schools sit beside the profile text, or below it when space is short. */
+.profile-intro{display:grid;grid-template-columns:minmax(0,1fr) 232px;column-gap:20px;align-items:center}
+.profile-schools{display:grid;gap:24px}
+.profile-schools div{display:flex;align-items:center;gap:14px}
+.profile-schools img{flex:none;width:48px;height:48px;object-fit:contain}
+.profile-schools strong{color:var(--ink);font-size:15px;font-weight:600;line-height:1.35}
+@media (max-width:1180px){
+  .profile-hero{--portrait:300px;--portrait-overlap:150px}
+  .profile-intro{grid-template-columns:minmax(0,1fr);row-gap:26px}
+  .profile-schools{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+}
+@media (max-width:900px){.profile-hero{--portrait:260px;--portrait-overlap:130px}}
+@media (max-width:650px){
+  .profile-hero{--portrait:228px;--portrait-overlap:100px}
+  .profile-schools{grid-template-columns:minmax(0,1fr);gap:14px}
+  .profile-schools img{width:42px;height:42px}
+}
+@media (min-width:1181px){.profile-intro .profile-positioning{font-size:15.5px;white-space:nowrap}}
+@media (min-width:651px) and (max-width:900px){.profile-actions{column-gap:14px}.profile-actions .contact-cta,.profile-actions .external-link{font-size:13px}.profile-actions .external-link span,.profile-actions .contact-cta{gap:6px}.profile-actions .button--primary{padding-inline:14px}}
+.work-logo{mix-blend-mode:multiply}

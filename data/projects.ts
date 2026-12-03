@@ -8,7 +8,7 @@ import type { ProjectResult } from "@/data/project-narratives";
  */
 type Text = Record<Locale, string>;
 type Detail = { heading: Text; body: Text };
-type Project = {
+export type Project = {
   slug: string;
   icon: string;
   name: Text;

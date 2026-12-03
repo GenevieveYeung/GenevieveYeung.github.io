@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import ProjectShowcase, { hasShowcase } from "@/components/ProjectShowcase";
 import { useLanguage } from "@/components/LanguageProvider";
 import { localeLabels, localeNames, type Locale } from "@/data/i18n";
 import { getProject, projectLabels } from "@/data/projects";
@@ -37,8 +38,9 @@ export default function ProjectCaseStudy({ slug }: { slug: string }) {
       </span>)}</div>
     </nav>
     <article className="study">
+      <Link href="/#projects" className="study-back" onClick={handleBack}><ArrowLeft size={16} aria-hidden="true" /> {labels.back}</Link>
+      {hasShowcase(slug) ? <ProjectShowcase project={project} locale={locale} links={links} /> : <>
       <header className="study-header">
-        <Link href="/#projects" className="study-back" onClick={handleBack}><ArrowLeft size={16} aria-hidden="true" /> {labels.back}</Link>
         <div className="study-name"><Image src={project.icon} alt="" width={52} height={52} priority /><h1>{project.name[locale]}</h1></div>
         <p className="study-title">{content.title.replace(/^(FinSight|ChipScope|AgentFlow|ProofGuard|MediSim|EmoPet|ParkinCare) — /, "")}</p>
         <p className="study-overview">{content.summary}</p>
@@ -64,6 +66,7 @@ export default function ProjectCaseStudy({ slug }: { slug: string }) {
       </div>
       {content.methods && <section className="study-section"><h2>{labels.technologies}</h2><p className="study-tech">{content.methods.join("\u00a0· ")}</p></section>}
       {project.details && <section className="study-section"><h2>{labels.details}</h2>{project.details.map(item => <div className="study-detail" key={item.heading.en}><h3>{item.heading[locale]}</h3><p>{item.body[locale]}</p></div>)}</section>}
+      </>}
       <footer className="study-footer"><Link href="/#projects" className="study-back" onClick={handleBack}><ArrowLeft size={16} aria-hidden="true" /> {labels.back}</Link></footer>
     </article>
   </main>;

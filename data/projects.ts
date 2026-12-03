@@ -14,6 +14,8 @@ type Project = {
   name: Text;
   description: Text;
   figure?: { src: string; width: number; height: number };
+  /** Optional demo recording. Files live in public/project-media/{slug}/. */
+  video?: { src: string; width: number; height: number; description: Text; poster?: string };
   team?: Text;
   results?: { value: Text; label: Text }[];
   validation?: Text;
@@ -28,6 +30,7 @@ const t = (en: string, cn: string, hk: string): Text => ({ en, "zh-CN": cn, "zh-
 const same = (value: string): Text => t(value, value, value);
 const icon = (name: string) => `/icons/portfolio/project-${name}.png`;
 const figure = (slug: string, file: string, width: number, height: number) => ({ src: `/project-media/${slug}/${file}`, width, height });
+const video = (slug: string, file: `${string}.mp4`, width: number, height: number, description: Text, poster?: string) => ({ src: `/project-media/${slug}/${file}`, width, height, description, poster: poster && `/project-media/${slug}/${poster}` });
 
 export const projects: Project[] = [
   {
@@ -90,6 +93,7 @@ export const projects: Project[] = [
     slug: "parkincare", icon: icon("parkin-care"), name: same("ParkinCare"),
     description: t("AI-assisted Parkinson’s disease screening", "AI 辅助帕金森病筛查", "AI 輔助柏金遜症篩查"),
     figure: figure("parkincare", "cover.png", 1356, 471),
+    video: video("parkincare", "demo.mp4", 1440, 822, t("The ParkinCare prototype in use, from RFID card login to spiral drawing, grip and memory tasks. The on-screen text is in Chinese.", "ParkinCare 原型的使用过程：RFID 卡登录、螺旋绘图、握力与记忆任务。画面文字为中文。", "ParkinCare 原型的使用過程：RFID 卡登入、螺旋繪圖、握力與記憶任務。畫面文字為中文。"), "poster.jpg"),
   },
   {
     slug: "emopet", icon: icon("emopet"), name: same("EmoPet"),
@@ -136,8 +140,8 @@ export function getProject(slug: string, locale: Locale) {
   return { project, content, results };
 }
 
-export const projectLabels: Record<Locale, Record<"heading" | "back" | "contribution" | "results" | "engineering" | "technologies" | "details" | "fullSize" | "report" | "paper", string>> = {
-  en: { heading: "Projects", back: "Back to Projects", contribution: "My Contribution", results: "Results & Validation", engineering: "Engineering record", technologies: "Technologies", details: "Technical Details", fullSize: "View full-size figure", report: "Sample report", paper: "Research paper" },
-  "zh-CN": { heading: "项目", back: "返回项目", contribution: "我的工作", results: "结果与验证", engineering: "工程记录", technologies: "技术与方法", details: "技术细节", fullSize: "查看原图", report: "报告示例", paper: "研究论文" },
-  "zh-HK": { heading: "項目", back: "返回項目", contribution: "我的工作", results: "結果與驗證", engineering: "工程記錄", technologies: "技術與方法", details: "技術細節", fullSize: "查看原圖", report: "報告示例", paper: "研究論文" },
+export const projectLabels: Record<Locale, Record<"heading" | "back" | "contribution" | "results" | "engineering" | "technologies" | "details" | "demo" | "fullSize" | "report" | "paper", string>> = {
+  en: { heading: "Projects", back: "Back to Projects", contribution: "My Contribution", results: "Results & Validation", engineering: "Engineering record", technologies: "Technologies", details: "Technical Details", demo: "Project Demo", fullSize: "View full-size figure", report: "Sample report", paper: "Research paper" },
+  "zh-CN": { heading: "项目", back: "返回项目", contribution: "我的工作", results: "结果与验证", engineering: "工程记录", technologies: "技术与方法", details: "技术细节", demo: "项目演示", fullSize: "查看原图", report: "报告示例", paper: "研究论文" },
+  "zh-HK": { heading: "項目", back: "返回項目", contribution: "我的工作", results: "結果與驗證", engineering: "工程記錄", technologies: "技術與方法", details: "技術細節", demo: "項目演示", fullSize: "查看原圖", report: "報告示例", paper: "研究論文" },
 };

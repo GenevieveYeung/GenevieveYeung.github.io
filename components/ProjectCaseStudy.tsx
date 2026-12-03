@@ -48,6 +48,11 @@ export default function ProjectCaseStudy({ slug }: { slug: string }) {
         <Image src={project.figure.src} width={project.figure.width} height={project.figure.height} alt={`${project.name[locale]}: ${content.title}`} sizes="(max-width: 700px) 100vw, 1180px" priority />
         <figcaption><a href={project.figure.src} target="_blank" rel="noopener noreferrer">{labels.fullSize} <ArrowUpRight size={14} aria-hidden="true" /></a></figcaption>
       </figure>}
+      {project.video && <section className="study-section study-demo" aria-labelledby="study-demo-heading">
+        <h2 id="study-demo-heading">{labels.demo}</h2>
+        <video src={project.video.src} poster={project.video.poster} width={project.video.width} height={project.video.height} controls playsInline preload="metadata" aria-labelledby="study-demo-heading" aria-describedby="study-demo-description" />
+        <p id="study-demo-description">{project.video.description[locale]}</p>
+      </section>}
       {project.showProcess && content.process && <section className="study-section"><h2>{content.processHeading}</h2><ol className="study-process">{content.process.map(step => <li key={step.kicker}><strong>{step.title}</strong><p>{step.detail}</p></li>)}</ol></section>}
       <div className="study-columns">
         <section><h2>{labels.contribution}</h2>{project.team && <p className="study-team">{project.team[locale]}</p>}{content.contribution.split("\n\n").map(text => <p key={text}>{text}</p>)}</section>

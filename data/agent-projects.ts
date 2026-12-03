@@ -8,7 +8,7 @@ export const agentProjectContent: Record<Locale, Record<string, ProjectNarrative
     "financial-research-to-report": {
       "title": "FinSight — AI-Powered Financial Research & Presentation Generation",
       "subtitle": "Financial data → Verified research → Editable presentations",
-      "summary": "An AI workspace that turns financial data and research materials into editable presentation slides, with every financial figure checked against its original source.",
+      "summary": "An AI workspace that turns financial data and research materials into editable presentation slides and checks the figures on each slide against recorded evidence.",
       "contribution": "Built the research and presentation prototype, including financial data collection, evidence tracking, AI-assisted slide design, interactive editing and numerical validation.",
       "detail": "Engineering tests passed",
       "highlights": [
@@ -225,7 +225,7 @@ export const agentProjectContent: Record<Locale, Record<string, ProjectNarrative
     "financial-research-to-report": {
       "title": "FinSight — AI 金融研究与演示文稿生成",
       "subtitle": "金融数据 → 核实研究 → 可编辑演示文稿",
-      "summary": "一个 AI 工作台，把金融数据和研究资料变成可编辑的幻灯片，并将每个金融数字与原始来源核对。",
+      "summary": "一个 AI 工作台，把金融数据和研究资料变成可编辑的幻灯片，并用已记录的证据核对每页的数字。",
       "contribution": "我开发了研究与演示文稿原型，包括金融数据收集、证据追踪、AI 辅助幻灯片设计、交互编辑和数字核对。",
       "detail": "工程测试通过",
       "highlights": [
@@ -442,7 +442,7 @@ export const agentProjectContent: Record<Locale, Record<string, ProjectNarrative
     "financial-research-to-report": {
       "title": "FinSight — AI 金融研究與簡報生成",
       "subtitle": "金融數據 → 核實研究 → 可編輯簡報",
-      "summary": "一個 AI 工作台，把金融數據和研究資料變成可編輯的簡報，並將每個金融數字與原始來源核對。",
+      "summary": "一個 AI 工作台，把金融數據和研究資料變成可編輯的簡報，並用已記錄的證據核對每頁的數字。",
       "contribution": "我開發了研究與簡報原型，包括金融數據收集、證據追蹤、AI 輔助簡報設計、互動編輯和數字核對。",
       "detail": "工程測試通過",
       "highlights": [

@@ -227,27 +227,9 @@ test("portfolio full-site self-audit", async ({ browser }) => {
 
         const projects = page.getByTestId("projects-section");
         await projects.scrollIntoViewIfNeeded();
-        const projectRows = projects.getByTestId("project-row");
-        await expect(projectRows).toHaveCount(11);
-        await expect(projects.getByRole("tab")).toHaveCount(6);
-        for (const filterName of ["MACHINE LEARNING", "COMPUTER VISION", "LLM APPLICATIONS", "AI AGENTS", "AI SYSTEMS"]) {
-          await projects.getByRole("tab", { name: filterName }).click();
-          await expect(projects.getByTestId("project-row"), `${filterName} filter is empty`).not.toHaveCount(0);
-        }
-        await projects.getByRole("tab", { name: "ALL" }).click();
-        await expect(projects.getByTestId("project-row")).toHaveCount(11);
-        await projects.getByRole("tab", { name: "MACHINE LEARNING" }).click();
-        await expect(projects.getByTestId("project-row")).toHaveCount(1);
-        const projectTitleAccents = await projects.getByTestId("project-row").evaluateAll(rows => rows.map(row => {
-          const summary = row.querySelector(".experience-index-summary");
-          return summary ? getComputedStyle(summary, "::before").display : "missing";
-        }));
-        expect(projectTitleAccents, "project title accent rules should be removed").toEqual(["none"]);
-        const projectFirst = projects.getByTestId("project-row").first();
-        await projectFirst.getByRole("button").click();
-        await expect(projectFirst).toHaveClass(/is-open/);
-        await expect(projectFirst.getByTestId("project-panel")).toBeVisible();
-        await expect(projectFirst.locator("img").first()).toBeVisible();
+        await expect(projects.getByTestId("project-entry")).toHaveCount(11);
+        await expect(projects.locator(".catalogue-group")).toHaveCount(3);
+        await expect(projects.getByTestId("project-entry").first()).toHaveAttribute("href", "/projects/financial-research-to-report");
 
         const education = page.getByTestId("education-section");
         await education.scrollIntoViewIfNeeded();
@@ -261,6 +243,8 @@ test("portfolio full-site self-audit", async ({ browser }) => {
         const beyond = page.getByTestId("beyond-work-section");
         await beyond.scrollIntoViewIfNeeded();
         const gallery = page.getByTestId("travel-gallery");
+        await gallery.scrollIntoViewIfNeeded();
+        await settle(page, 400);
         await expect(gallery).toBeVisible();
         const galleryRail = gallery.getByTestId("travel-gallery-rail");
         const galleryBox = await gallery.boundingBox();

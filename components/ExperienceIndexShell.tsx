@@ -12,7 +12,7 @@ type ExperienceIndexShellProps = {
   icon: ReactNode;
   period: string;
   title: string;
-  supporting: string;
+  supporting: ReactNode;
   open: boolean;
   quiet: boolean;
   detailId: string;
@@ -87,7 +87,7 @@ export default function ExperienceIndexShell({
         <motion.span className="experience-index-number" {...stagedEntrance(reducedMotion || !enableWorkEntrance, 0)}>{number}</motion.span>
         <motion.span className="experience-index-icon" {...stagedEntrance(reducedMotion || !enableWorkEntrance, 0)}>{icon}</motion.span>
         <span className="experience-index-summary">
-          <motion.small {...stagedEntrance(reducedMotion || !enableWorkEntrance, 0.05)}>{period}</motion.small>
+          {period && <motion.small {...stagedEntrance(reducedMotion || !enableWorkEntrance, 0.05)}>{period}</motion.small>}
           <motion.strong {...stagedEntrance(reducedMotion || !enableWorkEntrance, 0.1)}>{title}</motion.strong>
           <motion.em {...stagedEntrance(reducedMotion || !enableWorkEntrance, 0.15)}>{supporting}</motion.em>
         </span>

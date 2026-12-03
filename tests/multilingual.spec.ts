@@ -35,11 +35,11 @@ test("all portfolio locales share one responsive interaction system", async ({ b
       await expect(page.locator("html")).toHaveAttribute("lang", locale.code);
       await expect(page.locator("body")).not.toContainText("undefined");
       if (locale.code === "zh-CN") {
-        await expect(page.getByTestId("hero")).toContainText("金融研究");
+        await expect(page.getByTestId("hero")).toContainText("金融风险管理");
         await expect(page.getByTestId("work-section")).toContainText("让技术真正解决现实问题");
       }
       if (locale.code === "zh-HK") {
-        await expect(page.getByTestId("hero")).toContainText("金融研究");
+        await expect(page.getByTestId("hero")).toContainText("金融風險管理");
         await expect(page.getByTestId("work-section")).toContainText("讓技術真正解決現實問題");
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width + 3);
@@ -69,9 +69,7 @@ test("all portfolio locales share one responsive interaction system", async ({ b
 
       const projects = page.getByTestId("projects-section");
       await projects.scrollIntoViewIfNeeded();
-      const projectRow = projects.getByTestId("project-row").first();
-      await projectRow.getByRole("button").click();
-      await expect(projectRow.getByTestId("project-panel")).toBeVisible();
+        await expect(projects.getByTestId("project-entry")).toHaveCount(11);
 
       if (viewport.width >= 1100) {
         const education = page.getByTestId("education-section");

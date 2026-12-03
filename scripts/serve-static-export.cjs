@@ -28,6 +28,7 @@ const server = http.createServer((request, response) => {
   }
 
   let filePath = requestedPath;
+  if (fs.existsSync(`${filePath}.html`)) filePath = `${filePath}.html`;
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) filePath = path.join(root, "index.html");
   if (!fs.existsSync(filePath)) {
     response.writeHead(404).end("Not found");

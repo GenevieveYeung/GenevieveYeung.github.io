@@ -183,7 +183,7 @@ export default function AcademicJourneyMotion({ id, ...props }: AcademicJourneyM
       <div ref={stickyRef} className="academic-journey-sticky">
         <div className="academic-journey-desktop-scene">
         <div className="academic-journey-heading">
-          <div className="eyebrow">{copy.academic.eyebrow}</div>
+          <div className="eyebrow">03 / {copy.academic.eyebrow}</div>
           <h2 id="academic-journey-heading">{copy.academic.title}</h2>
           <p className="academic-journey-cue">{copy.academic.cue} <span aria-hidden="true">↓</span></p>
         </div>
@@ -284,7 +284,7 @@ export default function AcademicJourneyMotion({ id, ...props }: AcademicJourneyM
 
         <div className="academic-journey-responsive-ui">
           <div className="academic-journey-responsive-heading">
-            <div className="eyebrow">{copy.academic.eyebrow}</div>
+            <div className="eyebrow">03 / {copy.academic.eyebrow}</div>
             <h2>{copy.academic.title}</h2>
           </div>
           <div className="academic-vertical-journey" data-testid="academic-vertical-journey">

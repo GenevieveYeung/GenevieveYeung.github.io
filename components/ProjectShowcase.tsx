@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, type ReactNode } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Clock, FileCheck2, FileText, HeartPulse, History, Link2, Newspaper, SearchCheck, Smartphone, Waves, X, type LucideIcon } from "lucide-react";
+import { useRef, useState, type ReactNode } from "react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ClipboardCheck, Clock, Code2, FileCheck2, FileText, FolderCheck, HeartPulse, History, Link2, Network, Newspaper, SearchCheck, ShieldCheck, Smartphone, Users, Waves, X, type LucideIcon } from "lucide-react";
 import type { Locale } from "@/data/i18n";
 import type { Project } from "@/data/projects";
 
-/** Longer, designed page bodies for three projects. The page frame (navigation, back links) stays in ProjectCaseStudy. */
+/** Longer, designed page bodies for some projects. The page frame (navigation, back links) stays in ProjectCaseStudy. */
 type L = (en: string, cn: string, hk: string) => string;
 type BodyProps = { l: L; project: Project; locale: Locale; links: { href: string; label: string }[] };
 type Img = { src: string; width: number; height: number; alt: string };
@@ -189,8 +189,83 @@ function ParkinCare({ l, ...rest }: BodyProps) {
   </>;
 }
 
+function TextFile({ l, title, file, icon: Icon }: { l: L; title: string; file: string; icon: LucideIcon }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [text, setText] = useState("");
+  const href = media("evolutionary-agent-lab", file);
+  const open = () => {
+    dialog.current?.showModal();
+    if (!text) fetch(href).then(response => response.ok ? response.text() : Promise.reject()).then(setText).catch(() => setText(""));
+  };
+  return <>
+    <button type="button" className="show-file" onClick={open}><Icon size={20} strokeWidth={1.6} aria-hidden="true" /><span><b>{title}</b><small>{file}</small></span><ArrowUpRight size={15} aria-hidden="true" /></button>
+    <dialog ref={dialog} className="show-dialog" aria-label={title} onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+      <button type="button" onClick={() => dialog.current?.close()} aria-label={l("Close", "关闭", "關閉")}><X size={18} aria-hidden="true" /></button>
+      <h3>{file}</h3><pre>{text}</pre><a className="show-download" href={href} download>{l("Download original file", "下载原文件", "下載原始檔案")} <ArrowDown size={14} aria-hidden="true" /></a>
+    </dialog>
+  </>;
+}
+
+function AgentFlow({ l, ...rest }: BodyProps) {
+  const slug = "evolutionary-agent-lab";
+  const enlarge = l("Enlarge", "放大", "放大");
+  const steps = [
+    [l("Human request", "人提出要求", "人提出要求"), l("Describe the goal", "说明目标", "說明目標")],
+    [l("Task delegation", "任务分派", "任務分派"), l("Assign the work", "分配工作", "分配工作")],
+    [l("Agent collaboration", "智能体协作", "智能體協作"), l("Create and share files", "创建并共享文件", "建立並共享檔案")],
+    [l("Review & delivery", "审核与交付", "審核與交付"), l("Check and return outputs", "检查并交回成果", "檢查並交回成果")],
+  ];
+  return <>
+    <Header {...rest} eyebrow={l("Multi-agent systems · AI automation · Software engineering", "多智能体系统 · AI 自动化 · 软件工程", "多智能體系統 · AI 自動化 · 軟件工程")}
+      title={l("What if AI could work together like a real team?", "如果 AI 能像真正的团队一样合作呢？", "如果 AI 能像真正的團隊一樣合作呢？")}
+      lead={l("AgentFlow turns a single request into a coordinated team effort. AI agents divide the work, create and exchange files, and review the results before delivering code, documents and other useful outputs.", "AgentFlow 把一个要求变成有组织的团队工作。AI 智能体分工、创建并交换文件、审核结果，再交付代码、文档和其他有用的成果。", "AgentFlow 把一個要求變成有組織的團隊工作。AI 智能體分工、建立並交換檔案、審核結果，再交付程式碼、文件和其他有用的成果。")}
+      extra={<a href="#demo">{l("See prototype", "查看原型", "查看原型")} <ArrowDown size={15} aria-hidden="true" /></a>} />
+    <Stats items={[
+      ["16 PRs", l("Personal contributions", "个人贡献", "個人貢獻"), l("Merged pull requests", "已合并的合并请求", "已合併的合併請求")],
+      ["972/972", l("Engineering checks", "工程检查", "工程檢查"), l("Team checks passed", "团队检查全部通过", "團隊檢查全部通過")],
+      ["119/119", l("Independent checks", "独立检查", "獨立檢查"), l("Two separate team development tasks", "两项独立的团队开发任务", "兩項獨立的團隊開發任務")],
+    ]} />
+    <Section kicker={l("01 / The problem", "01 / 问题", "01 / 問題")} title={l("Complex work needs more than a conversation.", "复杂的工作，只靠对话不够。", "複雜的工作，只靠對話不夠。")} intro={l("A single AI can answer a question. But completing a project often means planning, writing, testing and handing over work — all while keeping track of what has changed.", "单个 AI 可以回答问题。但完成一个项目往往要规划、编写、测试和交接，同时还要记清有哪些改动。", "單個 AI 可以回答問題。但完成一個項目往往要規劃、編寫、測試和交接，同時還要記清有哪些改動。")}>
+      <Points boxed items={[
+        [Network, l("Too much to manage", "事情太多", "事情太多"), l("One complex request can involve many different steps.", "一个复杂的要求可能包含许多不同步骤。", "一個複雜的要求可能包含許多不同步驟。")],
+        [FolderCheck, l("Disconnected work", "工作脱节", "工作脫節"), l("Files and intermediate results need to be shared reliably.", "文件和中间结果需要可靠地共享。", "檔案和中間結果需要可靠地共享。")],
+        [ClipboardCheck, l("Quality and control", "质量与控制", "質素與控制"), l("Mistakes need checking, and important decisions need human oversight.", "错误需要检查，重要决定需要人监督。", "錯誤需要檢查，重要決定需要人監督。")],
+      ]} />
+    </Section>
+    <Section kicker={l("02 / The innovation", "02 / 创新", "02 / 創新")} title={l("An AI team, with a shared way of working.", "一支有共同工作方式的 AI 团队。", "一支有共同工作方式的 AI 團隊。")} intro={l("A coordinator breaks the request into smaller tasks and assigns them to specialist agents. Each works in its own workspace, exchanges completed files and submits work for review.", "协调者把要求拆成较小的任务，分派给专门的智能体。每个智能体在自己的工作区工作，交换完成的文件，并提交审核。", "協調者把要求拆成較小的任務，分派給專門的智能體。每個智能體在自己的工作區工作，交換完成的檔案，並提交審核。")}>
+      <ol className="show-steps">{steps.map(([title, note], index) => <li key={title}>{index > 0 && <ArrowRight size={17} aria-hidden="true" />}<div><b>{title}</b><small>{note}</small></div></li>)}</ol>
+      <Zoom l={l} image={{ src: media(slug, "cover.webp"), width: 1838, height: 856, alt: l("AgentFlow method: human task, coordinator and task tree, isolated workspaces, independent evaluation and checked deliverable", "AgentFlow 方法：人的任务、协调者与任务树、隔离的工作区、独立评估与经检查的成果", "AgentFlow 方法：人的任務、協調者與任務樹、隔離的工作區、獨立評估與經檢查的成果") }} caption={l("AgentFlow system workflow.", "AgentFlow 系统流程。", "AgentFlow 系統流程。")} link={enlarge} />
+    </Section>
+    <Section id="demo" kicker={l("03 / Working prototype", "03 / 可运行原型", "03 / 可運行原型")} title={l("One request. A whole team at work.", "一个要求，整支团队动起来。", "一個要求，整支團隊動起來。")} intro={l("In this real demonstration, a user asks AgentFlow to build a small program that divides resources fairly between departments. The platform organises the work and returns the generated program, tests and documentation.", "在这次真实演示中，用户请 AgentFlow 编写一个小程序，把资源公平分给各部门。平台安排工作，并交回生成的程序、测试和文档。", "在這次真實示範中，用戶請 AgentFlow 編寫一個小程式，把資源公平分給各部門。平台安排工作，並交回生成的程式、測試和文件。")}>
+      <div className="show-two">
+        <div className="show-stack">
+          <div><h3>{l("01 · Describe the task", "01 · 说明任务", "01 · 說明任務")}</h3><Zoom l={l} image={{ src: media(slug, "input.webp"), width: 1418, height: 585, alt: l("Original task input in the Agent Lab web interface", "Agent Lab 网页界面中的原始任务", "Agent Lab 網頁介面中的原始任務") }} full={media(slug, "input-full.webp")} caption={l("Ask in natural language.", "用自然语言提出要求。", "用自然語言提出要求。")} link={enlarge} /></div>
+          <div><h3>{l("02 · Review the agents’ work", "02 · 审核智能体的工作", "02 · 審核智能體的工作")}</h3><Zoom l={l} image={{ src: media(slug, "review.webp"), width: 1460, height: 979, alt: l("Actual agent task status and submitted test files", "智能体的实际任务状态与提交的测试文件", "智能體的實際任務狀態與提交的測試檔案") }} full={media(slug, "review-full.webp")} caption={l("A coding task is accepted; the next task submits its files for review.", "一项编程任务已通过；下一项任务提交文件待审核。", "一項編程任務已通過；下一項任務提交檔案待審核。")} link={enlarge} /></div>
+        </div>
+        <div><h3>{l("03 · Receive the deliverables", "03 · 收到成果", "03 · 收到成果")}</h3><Zoom l={l} image={{ src: media(slug, "final.webp"), width: 1330, height: 1140, alt: l("Actual final task list and coordinator output files", "实际的最终任务清单与协调者输出文件", "實際的最終任務清單與協調者輸出檔案") }} full={media(slug, "final-full.webp")} caption={l("Eight tasks accepted; the coordinator collects the final files.", "八项任务已通过；协调者汇集最终文件。", "八項任務已通過；協調者匯集最終檔案。")} link={enlarge} /></div>
+      </div>
+      <div className="show-note"><strong>{l("Demonstration result · 3 December 2026", "演示结果 · 2026 年 12 月 3 日", "示範結果 · 2026 年 12 月 3 日")}</strong><p>{l("7 delegated tasks, 26 file handoffs and 43 exported files. The operator accepted all 8 tasks; automated tests could not run because the local Docker environment failed.", "分派 7 项任务，交接文件 26 次，导出 43 个文件。操作者通过了全部 8 项任务；由于本地 Docker 环境故障，自动测试未能运行。", "分派 7 項任務，交接檔案 26 次，匯出 43 個檔案。操作者通過了全部 8 項任務；由於本機 Docker 環境故障，自動測試未能執行。")}</p></div>
+      <div className="show-files">
+        <TextFile l={l} icon={Code2} title={l("Generated program", "生成的程序", "生成的程式")} file="resource_allocator.py" />
+        <TextFile l={l} icon={FileText} title={l("Usage guide", "使用说明", "使用說明")} file="USAGE.md" />
+        <TextFile l={l} icon={FileText} title={l("Test report", "测试报告", "測試報告")} file="TEST_RESULTS.md" />
+      </div>
+    </Section>
+    <Section kicker={l("04 / Why it matters", "04 / 意义", "04 / 意義")} title={l("From AI answers to actual work.", "从 AI 回答到实际工作。", "由 AI 回答到實際工作。")}>
+      <Points items={[
+        [Users, l("Teamwork", "团队合作", "團隊合作"), l("Different agents can handle different parts of a complex task.", "不同智能体可以处理复杂任务的不同部分。", "不同智能體可以處理複雜任務的不同部分。")],
+        [FolderCheck, l("Tangible outputs", "实际成果", "實際成果"), l("The platform produces files, not just chat messages.", "平台产出文件，而不只是聊天消息。", "平台產出檔案，而不只是聊天訊息。")],
+        [ShieldCheck, l("Human control", "由人把关", "由人把關"), l("People can inspect results and approve critical actions.", "人可以检查结果，并批准关键操作。", "人可以檢查結果，並批准關鍵操作。")],
+      ]} />
+    </Section>
+    <section className="show-section show-contribution"><p className="show-kicker">{l("My contribution · Four-person HKUST project", "我的工作 · 香港科技大学四人项目", "我的工作 · 香港科技大學四人項目")}</p><p>{l("Built the terminal control interface, permission-controlled Git tools, evaluation framework and dashboard. Improved execution speed, task reliability and recovery after interruptions.", "开发了终端控制界面、受权限控制的 Git 工具、评估框架与仪表板，并提升了执行速度、任务可靠性与中断后的恢复能力。", "開發了終端控制介面、受權限控制的 Git 工具、評估框架與儀表板，並提升了執行速度、任務可靠性與中斷後的恢復能力。")}</p></section>
+    <p className="show-source">{l("Sources: project repository; 3 December 2026 prototype screenshots and export. Team engineering checks and independent development checks are separate from the demonstration.", "来源：项目仓库；2026 年 12 月 3 日的原型截图与导出文件。团队工程检查和独立开发检查与本次演示分开进行。", "來源：項目儲存庫；2026 年 12 月 3 日的原型截圖與匯出檔案。團隊工程檢查和獨立開發檢查與本次示範分開進行。")}</p>
+  </>;
+}
+
 const bodies: Record<string, (props: BodyProps) => JSX.Element> = {
   "mas-executive-briefings": ChipScope,
+  "evolutionary-agent-lab": AgentFlow,
   "vgrf-koa-prediction": GaitGen,
   parkincare: ParkinCare,
 };

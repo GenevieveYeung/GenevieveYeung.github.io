@@ -3052,3 +3052,18 @@ html[lang^="zh"] .profile-headline h1{font-style:normal;font-weight:600}
   .study-columns,.study-process{grid-template-columns:minmax(0,1fr);gap:30px}
 }
 @media (prefers-reduced-motion:reduce){.catalogue-entry strong,.catalogue-entry svg{transition:none}}
+
+/* Editorial headline: a lighter first line, then a larger indented line with an offset-print shadow. */
+.profile-headline h1 span:first-child{margin-left:.03em;font-size:.82em;line-height:1.16}
+.profile-headline h1 span:last-child{padding-left:clamp(10px,4.2vw,58px);line-height:1.16;text-shadow:.05em .065em 0 rgba(37,99,235,.42)}
+html[lang^="zh"] .profile-headline h1 span:first-child{margin-left:0;font-size:.84em;font-weight:500}
+html[lang^="zh"] .profile-headline h1 span:last-child{padding-left:1.1em;text-shadow:.045em .055em 0 rgba(37,99,235,.36)}
+@media (max-width:650px){
+  .profile-headline h1 span:last-child{padding-left:3.2vw}
+  html[lang^="zh"] .profile-headline h1 span:last-child{padding-left:.7em}
+}
+@media (min-width:1181px){.profile-headline h1{font-size:clamp(56px,4.6vw,66px)}}
+@media (min-width:651px) and (max-width:760px){
+  .profile-headline h1{font-size:28px}
+  .profile-headline h1 span:last-child{padding-left:14px}
+}

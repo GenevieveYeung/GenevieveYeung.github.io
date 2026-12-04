@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState, type ReactNode } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, ClipboardCheck, Clock, Code2, FileCheck2, FileText, FolderCheck, HeartPulse, History, Link2, Network, Newspaper, SearchCheck, ShieldCheck, Smartphone, Users, Waves, X, type LucideIcon } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, BarChart3, ChevronLeft, ChevronRight, ClipboardCheck, Clock, Code2, FileCheck2, Files, FileText, FolderCheck, HeartPulse, History, Link2, Network, Newspaper, SearchCheck, ShieldCheck, Smartphone, Users, Waves, X, type LucideIcon } from "lucide-react";
 import type { Locale } from "@/data/i18n";
 import type { Project } from "@/data/projects";
 
@@ -263,7 +263,74 @@ function AgentFlow({ l, ...rest }: BodyProps) {
   </>;
 }
 
+function SlideGallery({ l, slug, names }: { l: L; slug: string; names: string[] }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [current, setCurrent] = useState(0);
+  const select = (index: number) => setCurrent(Math.max(0, Math.min(names.length - 1, index)));
+  const number = (index: number) => String(index + 1).padStart(2, "0");
+  const image = { src: media(slug, `slide-${current + 1}.webp`), width: 1601, height: 900, alt: `${l("Slide", "幻灯片", "投影片")} ${current + 1}: ${names[current]}` };
+  return <div className="show-gallery" onKeyDown={event => {
+    if (dialog.current?.open || (event.key !== "ArrowRight" && event.key !== "ArrowLeft")) return;
+    event.preventDefault();
+    select(current + (event.key === "ArrowRight" ? 1 : -1));
+  }}>
+    <div className="show-gallery-main">
+      <button type="button" className="show-gallery-nav" aria-label={l("Previous slide", "上一页", "上一頁")} disabled={current === 0} onClick={() => select(current - 1)}><ChevronLeft size={20} aria-hidden="true" /></button>
+      <button type="button" className="show-zoom" aria-label={`${l("Enlarge", "放大", "放大")}: ${image.alt}`} onClick={() => dialog.current?.showModal()}><Image {...image} alt={image.alt} /></button>
+      <button type="button" className="show-gallery-nav" aria-label={l("Next slide", "下一页", "下一頁")} disabled={current === names.length - 1} onClick={() => select(current + 1)}><ChevronRight size={20} aria-hidden="true" /></button>
+    </div>
+    <div className="show-gallery-footer"><b>{names[current]}</b><span aria-live="polite">{number(current)} / {number(names.length - 1)} · {l("Click to enlarge", "点击放大", "按一下放大")}</span></div>
+    <div className="show-thumbs">{names.map((name, index) => <button key={name} type="button" aria-current={index === current} aria-label={`${l("Show slide", "显示幻灯片", "顯示投影片")} ${index + 1}: ${name}`} onClick={() => select(index)}><Image src={media(slug, `thumb-${index + 1}.webp`)} width={340} height={191} alt="" /><span>{number(index)} / {name}</span></button>)}</div>
+    <dialog ref={dialog} className="show-dialog" aria-label={image.alt} onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+      <button type="button" onClick={() => dialog.current?.close()} aria-label={l("Close", "关闭", "關閉")}><X size={18} aria-hidden="true" /></button>
+      <Image {...image} alt={image.alt} loading="lazy" />
+    </dialog>
+  </div>;
+}
+
+function FinSight({ l, ...rest }: BodyProps) {
+  const slug = "financial-research-to-report";
+  const enlarge = l("Enlarge", "放大", "放大");
+  return <>
+    <div className="show-hero show-hero--wide">
+      <Header {...rest} eyebrow={l("AI engineering · Financial research · Data visualization", "AI 工程 · 金融研究 · 数据可视化", "AI 工程 · 金融研究 · 數據視覺化")}
+        title={l("From financial data to professional, editable presentations.", "从金融数据到专业、可编辑的演示文稿。", "由金融數據到專業、可編輯的簡報。")}
+        lead={l("An AI workspace for researching financial data, choosing slide designs and exporting editable presentations with source-linked figures.", "一个 AI 工作台，用来研究金融数据、选择幻灯片设计，并导出可编辑、数字附有来源的演示文稿。", "一個 AI 工作台，用來研究金融數據、選擇投影片設計，並匯出可編輯、數字附有來源的簡報。")}
+        extra={<a href="#sample">{l("Explore the sample", "查看示例", "查看示例")} <ArrowDown size={15} aria-hidden="true" /></a>} />
+      <a className="show-sample" href="#sample"><Image src={media(slug, "slide-2.webp")} width={1601} height={900} alt={l("Generated emerging market inflation map", "生成的新兴市场通胀地图", "生成的新興市場通脹地圖")} priority /><span><strong>{l("Emerging Markets — Inflation & Debt", "新兴市场：通胀与债务", "新興市場：通脹與債務")}</strong><small>{l("Actual five-slide export · 4 Dec 2026", "实际导出的五页文稿 · 2026 年 12 月 4 日", "實際匯出的五頁簡報 · 2026 年 12 月 4 日")}</small><b>{l("Explore the report", "查看报告", "查看報告")} <ArrowDown size={13} aria-hidden="true" /></b></span></a>
+    </div>
+    <Section kicker={l("01 / The problem", "01 / 问题", "01 / 問題")} title={l("From scattered data to clear reports.", "从分散的数据到清晰的报告。", "由分散的數據到清晰的報告。")}>
+      <Points boxed items={[
+        [Files, l("Scattered data", "数据分散", "數據分散"), l("Reports, spreadsheets and public datasets.", "报告、表格与公开数据集。", "報告、試算表與公開數據集。")],
+        [BarChart3, l("Manual design", "手工设计", "人手設計"), l("Repeated charting and formatting.", "反复制图和排版。", "反覆製圖和排版。")],
+        [SearchCheck, l("Data errors", "数据错误", "數據錯誤"), l("Figures that must match their sources.", "数字必须与来源一致。", "數字必須與來源一致。")],
+      ]} />
+    </Section>
+    <Section kicker={l("02 / The innovation", "02 / 创新", "02 / 創新")} title={l("Research, design and verify.", "研究、设计与核实。", "研究、設計與核實。")} intro={l("AI gathers evidence and proposes designs. Analysts choose, edit and review the final report.", "AI 收集证据并提出设计方案，分析师选择、编辑并审核最终报告。", "AI 收集證據並提出設計方案，分析師選擇、編輯並審核最終報告。")}>
+      <Zoom l={l} image={{ src: media(slug, "workflow.png"), width: 1672, height: 941, alt: l("FinSight workflow: research inputs, evidence analysis, design alternatives, human choice, editing and export", "FinSight 流程：研究输入、证据分析、设计方案、人的选择、编辑与导出", "FinSight 流程：研究輸入、證據分析、設計方案、人的選擇、編輯與匯出") }} caption={l("FinSight workflow · Illustrative system diagram", "FinSight 流程 · 系统示意图", "FinSight 流程 · 系統示意圖")} link={enlarge} />
+    </Section>
+    <Section kicker={l("03 / Working prototype", "03 / 可运行原型", "03 / 可運行原型")} title={l("AI proposes. You decide.", "AI 提方案，你做决定。", "AI 提方案，你做決定。")}>
+      <div className="show-trio">
+        <div><h3>{l("Choose a design", "选择设计", "選擇設計")}</h3><Zoom l={l} image={{ src: media(slug, "choose.webp"), width: 1514, height: 1646, alt: l("Design alternatives for the same research page", "同一研究页面的不同设计方案", "同一研究頁面的不同設計方案") }} caption={l("Compare alternative layouts.", "比较不同版式。", "比較不同版式。")} link={enlarge} /></div>
+        <div><h3>{l("Edit & check", "编辑与检查", "編輯與檢查")}</h3><Zoom l={l} image={{ src: media(slug, "editor.webp"), width: 1534, height: 1328, alt: l("FinSight editor with a completed slide and integrity checks", "FinSight 编辑器：完成的幻灯片与一致性检查", "FinSight 編輯器：完成的投影片與一致性檢查") }} caption={l("Check the figures against recorded data.", "用已记录的数据核对数字。", "用已記錄的數據核對數字。")} link={enlarge} /></div>
+        <div><h3>{l("Trace the data", "追溯数据", "追溯數據")}</h3><Zoom l={l} image={{ src: media(slug, "data.webp"), width: 724, height: 1208, alt: l("FinSight data panel showing source and working values", "FinSight 数据面板：来源值与工作值", "FinSight 數據面板：來源值與工作值") }} caption={l("Inspect source values and changes.", "查看来源值与改动。", "查看來源值與改動。")} link={enlarge} /></div>
+      </div>
+    </Section>
+    <Section id="sample" kicker={l("04 / Sample output", "04 / 成果示例", "04 / 成果示例")} title={l("Emerging markets — Inflation & debt", "新兴市场：通胀与债务", "新興市場：通脹與債務")} intro={l("A five-slide research report covering 13 emerging economies.", "一份五页的研究报告，涵盖 13 个新兴经济体。", "一份五頁的研究報告，涵蓋 13 個新興經濟體。")}>
+      <SlideGallery l={l} slug={slug} names={[l("Inflation trends", "通胀趋势", "通脹趨勢"), l("Global inflation map", "全球通胀地图", "全球通脹地圖"), l("Forecast revisions", "预测修订", "預測修訂"), l("Interest burden", "利息负担", "利息負擔"), l("Research framework", "研究框架", "研究框架")]} />
+      <div className="show-download-row"><a href={media(slug, "FinSight_Emerging_Markets_Example.pptx")} download>{l("Download original PPTX", "下载原始 PPTX", "下載原始 PPTX")} <ArrowDown size={14} aria-hidden="true" /></a><small>{l("Editable PowerPoint · 4 December 2026", "可编辑的 PowerPoint · 2026 年 12 月 4 日", "可編輯的 PowerPoint · 2026 年 12 月 4 日")}</small></div>
+      <p className="show-small">{l("Original demo export; the first slide contains a test edit. Source: IMF WEO, as cited in the deck. Slide 5 illustrations by Storyset.", "原始演示导出文件；第一页含有一处测试修改。来源：文稿中注明的 IMF WEO。第 5 页插图来自 Storyset。", "原始示範匯出檔案；第一頁含有一處測試修改。來源：簡報中註明的 IMF WEO。第 5 頁插圖來自 Storyset。")}</p>
+    </Section>
+    <Section kicker={l("05 / Why it matters", "05 / 意义", "05 / 意義")} title={l("Keep the analyst in control.", "让分析师掌握主导权。", "讓分析師掌握主導權。")}>
+      <p>{l("Source-linked data, selectable designs and editable output — without losing control of the report.", "数据附有来源、设计可以选择、成果可以编辑，报告始终由分析师掌控。", "數據附有來源、設計可以選擇、成果可以編輯，報告始終由分析師掌控。")}</p>
+    </Section>
+    <section className="show-section show-contribution"><p className="show-kicker">{l("My contribution", "我的工作", "我的工作")}</p><p>{l("Built the research workflow, evidence tracking, AI-assisted design, slide editor and numerical validation.", "开发了研究流程、证据追踪、AI 辅助设计、幻灯片编辑器与数字核对。", "開發了研究流程、證據追蹤、AI 輔助設計、投影片編輯器與數字核對。")}</p></section>
+    <p className="show-source">{l("Working prototype · Research accuracy and time savings have not been independently established.", "可运行的原型 · 研究准确率与节省的时间尚未经独立验证。", "可運行的原型 · 研究準確率與節省的時間尚未經獨立驗證。")}</p>
+  </>;
+}
+
 const bodies: Record<string, (props: BodyProps) => JSX.Element> = {
+  "financial-research-to-report": FinSight,
   "mas-executive-briefings": ChipScope,
   "evolutionary-agent-lab": AgentFlow,
   "vgrf-koa-prediction": GaitGen,
